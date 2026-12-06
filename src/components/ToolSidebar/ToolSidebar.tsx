@@ -1,59 +1,43 @@
 import Link from 'next/link';
+import {
+  getRelatedCalculators,
+  publishedCalculators,
+  type CalculatorId,
+} from '@/data/calculatorRegistry';
 import styles from './ToolSidebar.module.css';
 
-export default function ToolSidebar() {
+type ToolSidebarProps = { calculatorId?: CalculatorId };
+
+export default function ToolSidebar({ calculatorId }: ToolSidebarProps) {
+  const primaryTools = calculatorId
+    ? getRelatedCalculators(calculatorId)
+    : publishedCalculators;
+  const tools = [
+    ...primaryTools,
+    ...publishedCalculators.filter(
+      (calculator) =>
+        calculator.id !== calculatorId &&
+        !primaryTools.some((related) => related.id === calculator.id),
+    ),
+  ].slice(0, 10);
+
   return (
     <aside className={styles.sidebar}>
       <h3 className={styles.title}>Popular Tools</h3>
 
       <ul className={styles.list}>
-        <li>
-          <Link href="/tools/love-calculator">Love Calculator</Link>
-        </li>
-        <li>
-          <Link href="/tools/age-calculator">Age Calculator</Link>
-        </li>
-        <li>
-          <Link href="/tools/age-calculator/age-by-dob">Age by DOB</Link>
-        </li>
-        <li>
-          <Link href="/tools/age-calculator/age-in-days">Age in Days</Link>
-        </li>
-        <li>
-          <Link href="/tools/age-calculator/age-difference-calculator">
-            Age Difference
-          </Link>
-        </li>
-        <li>
-          <Link href="/tools/age-calculator/date-difference-calculator">
-            Date Difference
-          </Link>
-        </li>
-        <li>
-          <Link href="/tools/age-calculator/days-until-calculator">
-            Days Until Calculator
-          </Link>
-        </li>
-        <li>
-          <Link href="/tools/age-calculator/upsc-age-calculator">
-            UPSC Age Calculator
-          </Link>
-        </li>
-        <li>
-          <Link href="/tools/age-calculator/school-admission-age-calculator">
-            School Admission Age
-          </Link>
-        </li>
+        {tools.map((calculator) => (
+          <li key={calculator.id}>
+            <Link href={calculator.route}>{calculator.title}</Link>
+          </li>
+        ))}
       </ul>
 
       <div className={styles.card}>
-        <h4>Improve Your Knowledge 🚀</h4>
-        <p>
-          Practice quizzes daily and track your learning progress with
-          GyaanBucks.
-        </p>
-        <Link href="/quizzes" className={styles.cta}>
-          Explore Quizzes
+        <h4>Browse Active Calculators</h4>
+        <p>See every calculator that is currently available on GyaanBucks.</p>
+        <Link href="/tools" className={styles.cta}>
+          View All Calculators
         </Link>
       </div>
     </aside>

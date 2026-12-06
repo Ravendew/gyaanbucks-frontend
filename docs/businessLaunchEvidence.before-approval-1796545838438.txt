@@ -1,0 +1,31 @@
+import { businessReleasePreviewRoutes } from '../data/businessReleasePreview.ts';
+
+export type BusinessLaunchEvidence = {
+  reviewedOn: string;
+  reviewerReference: string;
+  ownerApprovedOn: string;
+  ownerApprovalReference: string;
+  sourceReviewReference: string;
+  browserReportReference: string;
+  accessibilityReportReference: string;
+  structuredDataReportReference: string;
+};
+
+// Record ONLY completed, documented reviews. No implied approvals or synthetic dates.
+// All 19 calculators must have individual records before the batch can launch.
+export const businessLaunchEvidence: Readonly<Partial<Record<string, BusinessLaunchEvidence>>> = {};
+
+export function isValidLaunchEvidence(record: BusinessLaunchEvidence | undefined): record is BusinessLaunchEvidence {
+  if (!record) return false;
+  const date = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+    Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+  return date(record.reviewedOn) && date(record.ownerApprovedOn) && record.ownerApprovedOn >= record.reviewedOn &&
+    [record.reviewerReference, record.ownerApprovalReference, record.sourceReviewReference,
+      record.browserReportReference, record.accessibilityReportReference, record.structuredDataReportReference]
+      .every(value => typeof value === 'string' && value.trim().length > 0 && !/^(?:pending|todo|n\/a|placeholder|example)$/i.test(value.trim()));
+}
+
+export function hasCompleteLaunchEvidence(records: Readonly<Partial<Record<string, BusinessLaunchEvidence>>> = businessLaunchEvidence) {
+  const ids = Object.keys(businessReleasePreviewRoutes);
+  return Object.keys(records).length === ids.length && ids.every(id => isValidLaunchEvidence(records[id]));
+}

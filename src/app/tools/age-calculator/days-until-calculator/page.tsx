@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import ToolPageLayout from '@/components/ToolPageLayout/ToolPageLayout';
 import DaysUntilClient from './DaysUntilClient';
 import styles from './page.module.css';
@@ -113,15 +112,15 @@ export default function DaysUntilPage() {
   );
 
   return (
-    <ToolPageLayout hero={hero}>
-      <Script
+    <ToolPageLayout hero={hero} calculatorId="days-until">
+      <script
         id="days-until-webapplication-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(webApplicationSchema),
         }}
       />
-      <Script
+      <script
         id="days-until-faq-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{

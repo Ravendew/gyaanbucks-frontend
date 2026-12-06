@@ -1,169 +1,65 @@
-import Header from '@/components/Header/Header';
-import Footer from '@/components/Footer/Footer';
-import styles from './page.module.css';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import InfoPage from '@/components/InfoPage/InfoPage';
+
+export const metadata: Metadata = {
+  title: 'Privacy Policy',
+  description: 'How GyaanBucks uses browser-side calculations, analytics, hosting logs, local storage and third-party services.',
+  alternates: { canonical: 'https://gyaanbucks.com/privacy' },
+};
 
 export default function PrivacyPage() {
   return (
-    <>
-      <Header />
-
-      <main className={styles.page}>
-        {/* HERO */}
-        <section className={styles.hero}>
-          <div className="container">
-            <div className={styles.heroContent}>
-              <span className={styles.badge}>Legal</span>
-
-              <h1 className={styles.title}>Privacy Policy</h1>
-
-              <p className={styles.description}>
-                This Privacy Policy explains how GyaanBucks collects, uses, and
-                protects your information when you use our educational quizzes,
-                tools, and learning features.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* CONTENT */}
-        <section className={styles.contentSection}>
-          <div className="container">
-            <div className={styles.card}>
-              <div className={styles.block}>
-                <h2>1. Information We Collect</h2>
-                <p>
-                  We may collect basic information such as your name, email
-                  address, mobile number, account details, quiz activity,
-                  learning progress, device information, browser type, and
-                  general usage data when you register, use our tools, or
-                  interact with our platform.
-                </p>
-              </div>
-
-              <div className={styles.block}>
-                <h2>2. How We Use Your Information</h2>
-                <p>
-                  We use your information to provide access to quizzes,
-                  calculators, learning tools, account features, progress
-                  tracking, user support, website improvements, security
-                  monitoring, and a better overall user experience.
-                </p>
-              </div>
-
-              <div className={styles.block}>
-                <h2>3. Cookies and Tracking Technologies</h2>
-                <p>
-                  GyaanBucks may use cookies and similar technologies to improve
-                  website functionality, remember user preferences, understand
-                  usage patterns, measure performance, and improve our content
-                  and services.
-                </p>
-              </div>
-
-              <div className={styles.block}>
-                <h2>4. Analytics</h2>
-                <p>
-                  We may use analytics tools such as Google Analytics to
-                  understand how visitors use our website. These tools may
-                  collect information such as visited pages, device type,
-                  browser type, approximate location, and interaction data. This
-                  helps us improve our educational content and user experience.
-                </p>
-              </div>
-
-              <div className={styles.block}>
-                <h2>5. Advertising Partners</h2>
-                <p>
-                  GyaanBucks may display advertisements through advertising
-                  partners such as Google AdSense. Advertising partners may use
-                  cookies or similar technologies to show relevant ads and
-                  measure ad performance. Users can manage cookie preferences
-                  through their browser settings.
-                </p>
-              </div>
-
-              <div className={styles.block}>
-                <h2>6. Third-Party Links</h2>
-                <p>
-                  Our website may contain links to third-party websites or
-                  external services. We are not responsible for the privacy
-                  practices, content, or policies of those third-party websites.
-                  Users should review the privacy policies of external websites
-                  before sharing personal information.
-                </p>
-              </div>
-
-              <div className={styles.block}>
-                <h2>7. Data Security</h2>
-                <p>
-                  We take reasonable steps to protect user information from
-                  unauthorized access, misuse, loss, or disclosure. However, no
-                  online platform or electronic storage system can be guaranteed
-                  to be completely secure.
-                </p>
-              </div>
-
-              <div className={styles.block}>
-                <h2>8. User Rights</h2>
-                <p>
-                  Users may request access, correction, or deletion of their
-                  personal information by contacting us. We will make reasonable
-                  efforts to respond to such requests in accordance with
-                  applicable laws and platform requirements.
-                </p>
-              </div>
-
-              <div className={styles.block}>
-                <h2>9. Children’s Privacy</h2>
-                <p>
-                  GyaanBucks is intended for general educational use and is not
-                  directed at children under the age of 13. We do not knowingly
-                  collect personal information from children under 13. If you
-                  believe that a child has provided personal information, please
-                  contact us so that we can take appropriate action.
-                </p>
-              </div>
-
-              <div className={styles.block}>
-                <h2>10. Data Retention</h2>
-                <p>
-                  We may retain user information for as long as necessary to
-                  provide our services, maintain account records, improve
-                  website functionality, comply with legal obligations, and
-                  resolve disputes.
-                </p>
-              </div>
-
-              <div className={styles.block}>
-                <h2>11. Changes to This Privacy Policy</h2>
-                <p>
-                  We may update this Privacy Policy from time to time to reflect
-                  changes in our services, legal requirements, or website
-                  practices. Any updates will be posted on this page with the
-                  latest revision date.
-                </p>
-              </div>
-
-              <div className={styles.block}>
-                <h2>12. Contact Us</h2>
-                <p>
-                  If you have any questions about this Privacy Policy or how we
-                  handle your information, please contact us through our Contact
-                  page or email us at support@gyaanbucks.com.
-                </p>
-              </div>
-
-              <div className={styles.block}>
-                <p>
-                  <strong>Last updated:</strong> May 2026
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <Footer />
-    </>
+    <InfoPage
+      eyebrow="Legal & Privacy"
+      title="Privacy Policy"
+      description="An accurate overview of information processing on the current GyaanBucks frontend calculator website."
+      path="/privacy"
+      lastUpdated="6 December 2026"
+      toc={[
+        { id: 'calculator-inputs', label: 'Calculator inputs' },
+        { id: 'analytics', label: 'Analytics' },
+        { id: 'storage', label: 'Cookies and storage' },
+        { id: 'hosting', label: 'Hosting and logs' },
+        { id: 'cms', label: 'Blog and administration' },
+        { id: 'advertising', label: 'Advertising status' },
+        { id: 'contact', label: 'Contact and choices' },
+      ]}
+    >
+      <section id="calculator-inputs">
+        <h2>Calculator inputs</h2>
+        <p>Published calculator logic is designed to process entered values in the browser. GyaanBucks does not require an account to use these tools.</p>
+        <p>The current application does not intentionally send calculator field values to Google Analytics. However, users should not enter passwords, account credentials or unnecessary sensitive personal information into any web calculator.</p>
+      </section>
+      <section id="analytics">
+        <h2>Google Analytics and Search Console</h2>
+        <p>Google Analytics loads only after you allow optional analytics using Privacy choices. You can withdraw your choice using Privacy settings. Depending on Google’s implementation, browser settings, consent state and region, it may process information such as page URLs, device or browser details, approximate location derived from network information and interaction data.</p>
+        <p>Google Search Console ownership is verified using a meta tag. That verification tag itself is not a calculator-input collection mechanism.</p>
+      </section>
+      <section id="storage">
+        <h2>Cookies and browser storage</h2>
+        <p>Google services may use cookies or similar identifiers according to their policies and the visitor’s browser or consent settings. The Love Calculator uses local storage under the key <code>loveMusicPlayed</code> to remember whether its optional music interaction has been used.</p>
+        <p>See the <Link href="/cookie-policy">Cookie Policy</Link> for the current technology inventory and privacy controls.</p>
+      </section>
+      <section id="hosting">
+        <h2>Hosting and server logs</h2>
+        <p>The site is hosted on Vercel. Hosting infrastructure may process request information such as IP address, user agent, requested path, timestamp and diagnostic or security data. Retention and processing by hosting and third-party providers are governed by their own terms and policies.</p>
+      </section>
+      <section id="cms">
+        <h2>Blog and administration</h2>
+        <p>GyaanBucks uses Supabase for blog content, media and administrator authentication. Public readers do not need an account. Administrator account identifiers, sessions, article revisions and administrative activity records may be processed to operate and secure the CMS. The editor can store draft recovery data in browser storage. Published articles and their selected media are intended for public access.</p>
+      </section>
+      <section id="advertising">
+        <h2>AdSense verification and advertising status</h2>
+        <p>The website includes a Google AdSense publisher configuration. The associated advertising script is not loaded. GyaanBucks ad placements and ad-unit IDs are currently disabled, so the centralized AdSlot component does not render ad units or reserve advertising space.</p>
+        <p>If advertising is activated later, the privacy and consent implementation must be reviewed before launch, including requirements that vary by market. Future advertising technology is not described here as currently active ad delivery.</p>
+      </section>
+      <section id="contact">
+        <h2>Contact messages and privacy choices</h2>
+        <p>If you email GyaanBucks, your email address and message are handled by your chosen email provider and the receiving mailbox. Do not include sensitive credentials or unnecessary financial data.</p>
+        <p>You can use browser controls to limit cookies or clear local storage, although doing so may affect preferences or third-party service behavior. Privacy questions can be sent through the <Link href="/contact">contact page</Link>.</p>
+        <p>You may contact us with questions about your information or requests relating to applicable privacy rights. Please describe your request without sharing unnecessary personal information. We may need to confirm your identity before addressing a request involving personal data.</p>
+      <p>Emails and administrative records may be retained as needed to respond to requests, maintain security or meet applicable obligations. Exact retention periods depend on the records and provider settings. Third-party privacy information is available from <a href="https://policies.google.com/privacy">Google</a>, <a href="https://vercel.com/legal/privacy-policy">Vercel</a> and <a href="https://supabase.com/privacy">Supabase</a>.</p></section>
+    </InfoPage>
   );
 }

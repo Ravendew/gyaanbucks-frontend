@@ -1,0 +1,30 @@
+import type {BusinessCurrencyCode} from '../../data/calculatorRegistry.ts';
+import {parseMoney,parseFixedDecimal,powerOfTen,divideAndRound,moneyFromMinorUnits,moneyMetric,successfulCalculation,defaultFinancialPrecision,type CalculationResult,type Money} from '../../lib/calculators/index.ts';
+export const tiktokCurrencies=['USD','GBP','EUR','CAD','AUD','INR'] as const;
+export type TikTokInput={currency:BusinessCurrencyCode;mode:'qualified'|'estimated';views:string;qualifiedViews:string;qualifiedPercent:string;rpm:string;additionalReward:string;sponsorship:string;affiliate:string;otherIncome:string;expenses:string;target:string;sensitivity:string;observedViews:string;observedRevenue:string};
+export const initialTikTokInput:TikTokInput={currency:'USD',mode:'qualified',views:'1000000',qualifiedViews:'600000',qualifiedPercent:'60',rpm:'0.50',additionalReward:'0',sponsorship:'200',affiliate:'50',otherIncome:'0',expenses:'100',target:'1000',sensitivity:'25',observedViews:'600000',observedRevenue:'300'};
+export type TikTokValue={qualified:bigint;qualifiedShare:string;standard:Money;additional:Money;platform:Money;sponsorship:Money;affiliate:Money;other:Money;revenue:Money;expenses:Money;profit:Money;daily:Money;annual:Money;annualRevenue:Money;low:Money;high:Money;observedRpm:string;targetQualified:bigint|null;targetTotal:bigint|null};
+export function calculateTikTok(input:TikTokInput):CalculationResult<TikTokValue>{try{
+ if(!tiktokCurrencies.includes(input.currency)||!['qualified','estimated'].includes(input.mode))throw new Error('Select a supported currency and view mode.');
+ const max=100000000000n,m=(n:bigint)=>moneyFromMinorUnits(input.currency,n);
+ const count=(s:string)=>{if(!/^\d{1,12}$/.test(s)||BigInt(s)>max)throw new Error('Enter a whole count between 0 and 100 billion.');return BigInt(s);};
+ const cents=(s:string)=>{const x=parseMoney(s,input.currency).minorUnits;if(x<0n||x>max)throw new Error('Enter a non-negative amount within range.');return x;};
+ const rate=(s:string,limit:bigint)=>{const d=parseFixedDecimal(s,{maxScale:4});const x=d.coefficient*powerOfTen(4-d.scale);if(x<0n||x>limit)throw new Error('Enter a valid non-negative rate with up to four decimal places.');return x;};
+ const total=count(input.views), scale=1000000n,denom=100000n;
+ const fraction=input.mode==='estimated'?rate(input.qualifiedPercent,scale):0n;
+ const q=input.mode==='qualified'?count(input.qualifiedViews):total*fraction/scale;
+ if(q>total)throw new Error('Qualified views cannot exceed total views.');
+ const rpm=rate(input.rpm,100000000n),sens=rate(input.sensitivity,scale);
+ const extra=cents(input.additionalReward),sponsor=cents(input.sponsorship),affiliate=cents(input.affiliate),other=cents(input.otherIncome),expenses=cents(input.expenses),target=cents(input.target);
+ const standard=divideAndRound(q*rpm,denom),platform=standard+extra,external=sponsor+affiliate+other,revenue=platform+external,profit=revenue-expenses;
+ const scenario=(factor:bigint)=>divideAndRound(q*rpm*factor,denom*scale)+extra+external-expenses;
+ const observed=count(input.observedViews), observedRevenue=cents(input.observedRevenue);
+ if(observed===0n&&observedRevenue>0n)throw new Error('Historical revenue needs matching positive qualified views.');
+ const decimal=(x:bigint,d:bigint,digits:number)=>`${x/d}.${String(x%d).padStart(digits,'0')}`;
+ const need=target+expenses-extra-external;
+ const required=need<=0n?0n:rpm===0n?null:((2n*need-1n)*denom+2n*rpm-1n)/(2n*rpm);
+ const targetQualified=required!==null&&required<=max?required:null;
+ const totalNeeded=targetQualified===0n?0n:targetQualified===null||input.mode!=='estimated'||fraction===0n?null:(targetQualified*scale+fraction-1n)/fraction;
+ const value:TikTokValue={qualified:q,qualifiedShare:total===0n?'Unavailable':decimal(divideAndRound(q*10000n,total),100n,2)+'%',standard:m(standard),additional:m(extra),platform:m(platform),sponsorship:m(sponsor),affiliate:m(affiliate),other:m(other),revenue:m(revenue),expenses:m(expenses),profit:m(profit),daily:m(divideAndRound(profit,30n)),annual:m(profit*12n),annualRevenue:m(revenue*12n),low:m(scenario(scale-sens)),high:m(scenario(scale+sens)),observedRpm:observed===0n?'Unavailable':decimal(divideAndRound(observedRevenue*100000n,observed),10000n,4)+' '+input.currency,targetQualified,targetTotal:totalNeeded!==null&&totalNeeded<=max?totalNeeded:null};
+ return successfulCalculation({status:'estimate',value,primary:moneyMetric('profit','Monthly profit before tax',value.profit),secondary:[moneyMetric('revenue','Monthly creator revenue',value.revenue)],breakdown:[moneyMetric('standard','RPM-based rewards',value.standard),moneyMetric('additional','Additional rewards',value.additional)],methodologyId:'tiktok-qualified-rpm-v1',assumptions:['User-supplied rate, eligible views and one representative 30-day month.','Additional rewards must not already be included in RPM.'],warnings:['Not a payout or eligibility check. Excludes tax and currency conversion.'],precision:defaultFinancialPrecision});
+ }catch(error){return {kind:'invalid-input',issues:[{code:'invalid-number',message:error instanceof Error?error.message:'Unable to calculate.'}]};}}

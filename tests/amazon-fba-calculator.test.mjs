@@ -1,0 +1,18 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {calculateAmazon,initialAmazonInput} from '../src/features/amazonFbaCalculator/amazonFbaCalculator.ts';
+import {amazonFeeRuleSets} from '../src/data/amazonFeeRules.ts';
+import {validatePlatformFeeRuleSet} from '../src/lib/calculators/ruleVersioning.ts';
+import {amazonPublicationCandidate,amazonContent,amazonSources} from '../src/features/amazonFbaCalculator/publication.ts';
+import {validatePublicationCandidate,validateEducationalContent,validateOfficialSource} from '../src/lib/calculatorPublishing/validation.ts';
+import {publishedCalculators} from '../src/data/calculatorRegistry.ts';
+const run=(x={})=>calculateAmazon({...initialAmazonInput,...x},'2026-12-05');const ok=(x={})=>{const r=run(x);assert.equal(r.kind,'success',JSON.stringify(r.issues));return r.value;};
+test('Amazon default independent profit and fees',()=>{const v=ok();assert.equal(v.referral.minorUnits,450n);assert.equal(v.profit.minorUnits,550n);assert.equal(v.monthly.profit.minorUnits,49001n);assert.equal(v.annual.profit.minorUnits,588012n);});
+test('Amazon FBM comparison excludes FBA storage and inbound costs',()=>{const v=ok();assert.equal(v.comparison.minorUnits,46001n);assert.equal(ok({mode:'fbm'}).monthly.profit.minorUnits,v.comparison.minorUnits);});
+test('Amazon zero units retain fixed costs',()=>{const v=ok({monthlyOrders:'0'});assert.equal(v.monthly.profit.minorUnits,-5999n);assert.equal(v.breakEven,null);});
+test('Amazon individual per item fee',()=>{const v=ok({plan:'individual'});assert.equal(v.planFee.minorUnits,99n);assert.equal(v.fixed.minorUnits,2000n);assert.equal(v.monthly.profit.minorUnits,43100n);});
+for(const [category,price,expected] of [['accessories','150',1900n],['furniture','300',4000n],['jewelry','300',5250n],['computers','100',800n],['home','1',30n],['auto','100',1200n]])test(`Amazon ${category} referral independently`,()=>assert.equal(ok({category,price}).referral.minorUnits,expected));
+test('Amazon shipping and gift wrapping included',()=>assert.equal(ok({shipping:'5',gift:'5'}).referral.minorUnits,600n));
+test('Amazon storage volume estimate uses exact cubic feet',()=>{const v=ok({storageMode:'volume',length:'12',width:'12',height:'12',inventory:'100',storageRate:'0.75'});assert.equal(v.volume,'1.0000');assert.equal(v.storage.minorUnits,7500n);});
+test('Amazon break-even minimal for rounded fees',()=>{const x={productCost:'0.50',inbound:'0',placement:'0',fulfillment:'0.50',returnAllowance:'0',plan:'individual',storageMonthly:'0',monthlyOrders:'10'};const b=ok(x).breakEven.minorUnits;for(let i=1n;i<=b;i++)assert.equal(ok({...x,price:`${i/100n}.${String(i%100n).padStart(2,'0')}`}).monthly.profit.minorUnits>=0n,i===b);});
+test('Amazon invalid inputs fail safely',()=>{for(const x of [{price:'0'},{price:'1e3'},{adRate:'90'},{monthlyOrders:'1.5'},{weight:'0'},{productCost:'-1'},{category:'unknown'}])assert.notEqual(run(x).kind,'success');});
+test('Amazon sources and unpublished status',()=>{assert.equal(amazonFeeRuleSets.length,20);for(const r of amazonFeeRuleSets)assert.deepEqual(validatePlatformFeeRuleSet(r),[]);for(const s of amazonSources)assert.deepEqual(validateOfficialSource(s),[]);assert.deepEqual(validateEducationalContent(amazonContent),[]);assert.equal(validatePublicationCandidate(amazonPublicationCandidate,publishedCalculators).eligible,false);assert(!publishedCalculators.some(c=>c.id==='amazon-fba-fee-profit'));});

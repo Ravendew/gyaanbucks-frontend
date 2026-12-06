@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import ToolPageLayout from '@/components/ToolPageLayout/ToolPageLayout';
 import SchoolAdmissionAgeClient from './SchoolAdmissionAgeClient';
 import styles from './page.module.css';
@@ -114,14 +113,14 @@ export default function SchoolAdmissionAgeCalculatorPage() {
   );
 
   return (
-    <ToolPageLayout hero={hero}>
-      <Script
+    <ToolPageLayout hero={hero} calculatorId="school-admission-age">
+      <script
         id="school-admission-age-webapplication-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }}
       />
 
-      <Script
+      <script
         id="school-admission-age-faq-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -287,9 +286,8 @@ export default function SchoolAdmissionAgeCalculatorPage() {
 
         <p>
           GyaanBucks tools are built for students, parents and learners who want
-          simple educational calculators with clean explanations. You can also
-          visit the <Link href="/tools">main tools page</Link> and explore quiz
-          practice from the <Link href="/quizzes">quizzes section</Link>.
+          simple calculators with clean explanations. You can also visit the{' '}
+          <Link href="/tools">main tools page</Link> to browse active tools.
         </p>
 
         <h2>Important Disclaimer</h2>

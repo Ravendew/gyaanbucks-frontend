@@ -1,6 +1,9 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { calculateMortgage } from '@/lib/mortgageCalculations';
+import { formatNumber } from '@/lib/formatters';
+import { parseFiniteNumber } from '@/lib/inputValidation';
 import styles from './page.module.css';
 
 export default function MortgageCalculatorClient() {
@@ -11,58 +14,15 @@ export default function MortgageCalculatorClient() {
   const [showResult, setShowResult] = useState(true);
 
   const result = useMemo(() => {
-    const price = Number(propertyPrice);
-    const down = Number(downPayment);
-    const principal = price - down;
-    const annualRate = Number(interestRate);
-    const tenureYears = Number(years);
-
-    if (
-      !price ||
-      principal <= 0 ||
-      !annualRate ||
-      !tenureYears ||
-      price <= 0 ||
-      annualRate <= 0 ||
-      tenureYears <= 0
-    ) {
+    const price = parseFiniteNumber(propertyPrice);
+    const down = parseFiniteNumber(downPayment);
+    const annualRate = parseFiniteNumber(interestRate);
+    const tenureYears = parseFiniteNumber(years);
+    if (price === null || down === null || annualRate === null || tenureYears === null) {
       return null;
     }
-
-    const monthlyRate = annualRate / 12 / 100;
-    const months = tenureYears * 12;
-
-    const emi =
-      (principal * monthlyRate * Math.pow(1 + monthlyRate, months)) /
-      (Math.pow(1 + monthlyRate, months) - 1);
-
-    const totalPayment = emi * months;
-    const totalInterest = totalPayment - principal;
-
-    const yearlyRows = Array.from({ length: Math.min(tenureYears, 10) }).map(
-      (_, index) => ({
-        year: index + 1,
-        payment: emi * 12,
-        balanceApprox: Math.max(
-          principal - (principal / tenureYears) * (index + 1),
-          0,
-        ),
-      }),
-    );
-
-    return {
-      principal,
-      emi,
-      totalPayment,
-      totalInterest,
-      yearlyRows,
-    };
+    return calculateMortgage(price, down, annualRate, tenureYears);
   }, [propertyPrice, downPayment, interestRate, years]);
-
-  const formatCurrency = (value: number) =>
-    new Intl.NumberFormat('en-IN', {
-      maximumFractionDigits: 0,
-    }).format(value);
 
   const handleCalculate = () => {
     setShowResult(true);
@@ -81,7 +41,7 @@ export default function MortgageCalculatorClient() {
       <div className={styles.formGrid}>
         <div>
           <label>Property Price (₹)</label>
-          <input
+          <input aria-label="Property price"
             type="number"
             value={propertyPrice}
             onChange={(e) => {
@@ -89,7 +49,7 @@ export default function MortgageCalculatorClient() {
               setShowResult(false);
             }}
           />
-          <input
+          <input aria-label="Property price slider"
             className={styles.slider}
             type="range"
             min="100000"
@@ -105,7 +65,7 @@ export default function MortgageCalculatorClient() {
 
         <div>
           <label>Down Payment (₹)</label>
-          <input
+          <input aria-label="Down payment"
             type="number"
             value={downPayment}
             onChange={(e) => {
@@ -113,7 +73,7 @@ export default function MortgageCalculatorClient() {
               setShowResult(false);
             }}
           />
-          <input
+          <input aria-label="Down payment slider"
             className={styles.slider}
             type="range"
             min="0"
@@ -129,7 +89,7 @@ export default function MortgageCalculatorClient() {
 
         <div>
           <label>Interest Rate (%)</label>
-          <input
+          <input aria-label="Interest rate"
             type="number"
             step="0.1"
             value={interestRate}
@@ -138,10 +98,10 @@ export default function MortgageCalculatorClient() {
               setShowResult(false);
             }}
           />
-          <input
+          <input aria-label="Interest rate slider"
             className={styles.slider}
             type="range"
-            min="1"
+            min="0"
             max="20"
             step="0.1"
             value={interestRate}
@@ -154,7 +114,7 @@ export default function MortgageCalculatorClient() {
 
         <div>
           <label>Loan Tenure (Years)</label>
-          <input
+          <input aria-label="Loan tenure"
             type="number"
             value={years}
             onChange={(e) => {
@@ -162,7 +122,7 @@ export default function MortgageCalculatorClient() {
               setShowResult(false);
             }}
           />
-          <input
+          <input aria-label="Loan tenure slider"
             className={styles.slider}
             type="range"
             min="1"
@@ -188,22 +148,22 @@ export default function MortgageCalculatorClient() {
           <div className={styles.resultGrid}>
             <div className={styles.resultCard}>
               <span>Loan Amount</span>
-              <strong>₹{formatCurrency(result.principal)}</strong>
+              <strong>₹{formatNumber(result.principal, 0)}</strong>
             </div>
 
             <div className={styles.resultCard}>
               <span>Monthly EMI</span>
-              <strong>₹{formatCurrency(result.emi)}</strong>
+              <strong>₹{formatNumber(result.monthlyPayment, 0)}</strong>
             </div>
 
             <div className={styles.resultCard}>
               <span>Total Interest</span>
-              <strong>₹{formatCurrency(result.totalInterest)}</strong>
+              <strong>₹{formatNumber(result.totalInterest, 0)}</strong>
             </div>
 
             <div className={styles.resultCard}>
               <span>Total Payment</span>
-              <strong>₹{formatCurrency(result.totalPayment)}</strong>
+              <strong>₹{formatNumber(result.totalPayment, 0)}</strong>
             </div>
           </div>
 
@@ -213,18 +173,12 @@ export default function MortgageCalculatorClient() {
             <div className={styles.bar}>
               <span
                 style={{
-                  width: `${Math.max(
-                    8,
-                    (result.principal / result.totalPayment) * 100,
-                  )}%`,
+                  width: `${(result.principal / result.totalPayment) * 100}%`,
                 }}
               />
               <strong
                 style={{
-                  width: `${Math.max(
-                    8,
-                    (result.totalInterest / result.totalPayment) * 100,
-                  )}%`,
+                  width: `${(result.totalInterest / result.totalPayment) * 100}%`,
                 }}
               />
             </div>
@@ -239,23 +193,23 @@ export default function MortgageCalculatorClient() {
             </div>
           </div>
 
-          <div className={styles.tableWrap}>
+          <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Loan amortization schedule">
             <h3>Yearly Payment Snapshot</h3>
 
             <table>
               <thead>
                 <tr>
                   <th>Year</th>
-                  <th>Estimated Payment</th>
-                  <th>Approx. Balance</th>
+                  <th>Payments During Year</th>
+                  <th>Remaining Balance</th>
                 </tr>
               </thead>
               <tbody>
-                {result.yearlyRows.map((row) => (
+                {result.yearlyRows.slice(0, 10).map((row) => (
                   <tr key={row.year}>
                     <td>{row.year}</td>
-                    <td>₹{formatCurrency(row.payment)}</td>
-                    <td>₹{formatCurrency(row.balanceApprox)}</td>
+                    <td>₹{formatNumber(row.payment, 0)}</td>
+                    <td>₹{formatNumber(row.balance, 0)}</td>
                   </tr>
                 ))}
               </tbody>

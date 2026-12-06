@@ -1,0 +1,12 @@
+.slot {
+  width: 100%;
+  overflow: hidden;
+}
+
+.slot:has(ins[data-ad-status='unfilled']) {
+  display: none;
+}
+
+.slot ins {
+  display: block;
+}

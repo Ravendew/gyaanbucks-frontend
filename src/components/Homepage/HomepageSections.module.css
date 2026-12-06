@@ -1,0 +1,233 @@
+.section,
+.softSection {
+  padding: var(--space-12) var(--container-padding-desktop);
+}
+
+.softSection {
+  background: var(--color-background-soft);
+}
+
+.inner {
+  width: min(100%, var(--container-max-width));
+  margin-inline: auto;
+}
+
+.heading {
+  max-width: 43rem;
+  margin-bottom: var(--space-6);
+}
+
+.heading h2 {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text);
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  line-height: var(--line-height-tight);
+  letter-spacing: -0.025em;
+}
+
+.heading p {
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: var(--line-height-body);
+}
+
+.featuredGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.featuredCard,
+.categoryCard,
+.directoryGroup {
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.featuredCard {
+  display: grid;
+  min-height: 12.5rem;
+  grid-template-rows: auto auto 1fr auto;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  color: var(--color-text);
+  text-decoration: none;
+  transition:
+    border-color var(--transition-base),
+    box-shadow var(--transition-base),
+    translate var(--transition-base);
+}
+
+.featuredCard:hover {
+  translate: 0 -2px;
+  border-color: rgba(22, 163, 74, 0.42);
+  box-shadow: var(--shadow-md);
+}
+
+.icon {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: var(--radius-button);
+  background: var(--color-background-soft);
+  font-size: 1.35rem;
+}
+
+.featuredCard h3,
+.categoryCard h3,
+.directoryGroup h3 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--font-size-h3);
+  line-height: var(--line-height-heading);
+}
+
+.featuredCard p,
+.categoryCard p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
+}
+
+.cardAction {
+  color: var(--color-deep-green);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.categoryGrid,
+.directoryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.categoryCard {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: var(--space-4);
+  min-height: 7.5rem;
+  padding: var(--space-5);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.categoryCard:hover {
+  border-color: rgba(22, 163, 74, 0.42);
+}
+
+.categoryCopy {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.count {
+  border-radius: var(--radius-full);
+  background: var(--color-background-soft);
+  padding: var(--space-1) var(--space-3);
+  color: var(--color-deep-green);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+}
+
+.directoryGroup {
+  padding: var(--space-5);
+}
+
+.directoryGroupHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.linkList {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linkList a {
+  display: flex;
+  min-height: var(--touch-target-min);
+  align-items: center;
+  border-radius: var(--radius-button);
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-deep-green);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-heading);
+  text-decoration: none;
+}
+
+.linkList a:hover {
+  background: var(--color-background-soft);
+}
+
+.featuredCard:focus-visible,
+.categoryCard:focus-visible,
+.linkList a:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  box-shadow: var(--focus-ring);
+}
+
+@media (max-width: 64rem) {
+  .featuredGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  .section,
+  .softSection {
+    padding: var(--space-10) var(--container-padding-mobile);
+  }
+
+  .featuredGrid,
+  .categoryGrid,
+  .directoryGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .featuredCard {
+    min-height: 0;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto auto;
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-4);
+  }
+
+  .featuredCard .icon {
+    grid-row: 1 / span 2;
+  }
+
+  .featuredCard p,
+  .featuredCard .cardAction {
+    grid-column: 2;
+  }
+
+  .categoryCard {
+    grid-template-columns: auto 1fr;
+    padding: var(--space-4);
+  }
+
+  .categoryCard .count {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featuredCard {
+    transition: none;
+  }
+}

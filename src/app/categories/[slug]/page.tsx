@@ -1,347 +1,209 @@
+import { businessUnpublishedPreviewEnabled } from '@/config/localBusinessPreview';
+import CategoryIcon from '@/components/CategoryIcon/CategoryIcon';
+import RelatedGuides from '@/components/cms/RelatedGuides';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import AdSlot from '@/components/AdSlot/AdSlot';
+import Breadcrumbs from '@/components/Breadcrumbs/Breadcrumbs';
 import Footer from '@/components/Footer/Footer';
 import Header from '@/components/Header/Header';
-import Link from 'next/link';
+import { categoryEditorialContent } from '@/data/categoryEditorial';
+import {
+  getCategoryByRouteSlug,
+  getPublishedCalculatorsByCategory,
+  publishedCalculatorCategories,
+  retainedLegacyCategorySlugs,
+} from '@/data/calculatorRegistry';
+import { canonicalUrl } from '@/lib/seo';
 import styles from './page.module.css';
 
-type Category = {
-  id: string;
-  name: string;
-  icon: string;
-  description?: string;
-};
+type PageProps = { params: Promise<{ slug: string }> };
 
-type Quiz = {
-  id: string;
-  title: string;
-  slug: string;
-  subtitle: string;
-  category: string;
-};
-
-function getApiBaseUrl() {
-  return 'https://gyaanbucks-backend-production.up.railway.app';
+export function generateStaticParams() {
+  return [
+    ...publishedCalculatorCategories.map(({ route }) => ({
+      slug: route.split('/').at(-1) as string,
+    })),
+    ...Array.from(retainedLegacyCategorySlugs, (slug) => ({ slug })),
+  ];
 }
 
-function slugify(value: string) {
-  return value.toLowerCase().trim().replace(/\s+/g, '-');
-}
-
-function titleCaseFromSlug(slug: string) {
-  return slug.replace(/-/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
-}
-
-type PageProps = {
-  params: Promise<{ slug: string }>;
-};
-
-export async function generateMetadata({ params }: PageProps) {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const categoryName = titleCaseFromSlug(slug);
+  const category = getCategoryByRouteSlug(slug);
+  const canonical = canonicalUrl(`/categories/${slug}`);
 
-  return {
-    title: `${categoryName} Quiz - Free Online Practice | GyaanBucks`,
-    description: `Play ${categoryName} quizzes online on GyaanBucks. Practice questions, improve your knowledge and track your quiz progress.`,
-  };
+  if (category) {
+    return {
+      title: `${category.name} - Free Online Calculators`,
+      description: `${category.description} Browse ${category.calculatorCount} currently published calculator${category.calculatorCount === 1 ? '' : 's'}.`,
+      alternates: { canonical },
+      ...(businessUnpublishedPreviewEnabled && category.classification === 'primary-business' ? {robots:{index:false,follow:false}} : {}),
+      openGraph: {
+        title: `${category.name} - GyaanBucks`,
+        description: category.description,
+        url: canonical,
+        siteName: 'GyaanBucks',
+        type: 'website',
+      },
+    };
+  }
+
+  if (retainedLegacyCategorySlugs.has(slug)) {
+    return {
+      title: 'Legacy Category',
+      description: 'A retained legacy GyaanBucks category URL.',
+      alternates: { canonical },
+      robots: { index: false, follow: true },
+    };
+  }
+
+  return {};
 }
 
 export default async function CategoryDetailPage({ params }: PageProps) {
   const { slug } = await params;
+  const category = getCategoryByRouteSlug(slug);
+  const isRetainedLegacyRoute = retainedLegacyCategorySlugs.has(slug);
+  if (!category && !isRetainedLegacyRoute) notFound();
 
-  let categories: Category[] = [];
-  let quizzes: Quiz[] = [];
-
-  try {
-    const [categoryRes, quizRes] = await Promise.all([
-      fetch(`${getApiBaseUrl()}/category/active`, { cache: 'no-store' }),
-      fetch(`${getApiBaseUrl()}/quiz`, { cache: 'no-store' }),
-    ]);
-
-    const categoryData = await categoryRes.json();
-    const quizData = await quizRes.json();
-
-    categories = Array.isArray(categoryData) ? categoryData : [];
-    quizzes = Array.isArray(quizData) ? quizData : [];
-  } catch {
-    categories = [];
-    quizzes = [];
-  }
-
-  const currentCategory = categories.find(
-    (category) => slugify(category.name) === slug,
-  );
-
-  const categoryName = currentCategory?.name || titleCaseFromSlug(slug);
-
-  const categoryQuizzes = quizzes.filter(
-    (quiz) => slugify(quiz.category) === slug,
-  );
-
-  const relatedQuizzes = quizzes
-    .filter((quiz) => slugify(quiz.category) !== slug)
-    .slice(0, 6);
+  const calculators = category
+    ? getPublishedCalculatorsByCategory(category.id)
+    : [];
+  const editorial = category ? categoryEditorialContent[category.id] : undefined;
+  const relatedCategories = category
+    ? publishedCalculatorCategories.filter(({ id, classification }) => id !== category.id && classification === category.classification).slice(0, 4)
+    : [];
+  const pageName = category?.name ?? 'Legacy Category';
+  const pagePath = `/categories/${slug}`;
+  const faqSchema = editorial?.faqs.length
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: editorial.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        })),
+      }
+    : null;
 
   return (
     <>
       <Header />
+      <main className={styles.page} data-category-slug={slug}>
+        <div className={styles.breadcrumbWrap}>
+          <Breadcrumbs
+            schemaId={`category-${slug}-breadcrumb-schema`}
+            items={[
+              { name: 'Home', path: '/' },
+              { name: 'Calculator Categories', path: '/categories' },
+              { name: pageName, path: pagePath },
+            ]}
+          />
+        </div>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'FAQPage',
-            mainEntity: [
-              {
-                '@type': 'Question',
-                name: `Is ${categoryName} quiz free?`,
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: `Yes, you can play ${categoryName} quizzes online on GyaanBucks for free.`,
-                },
-              },
-              {
-                '@type': 'Question',
-                name: 'How does the quiz system work?',
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: 'You can practice quizzes, answer questions, check your score and improve your knowledge through regular attempts on GyaanBucks.',
-                },
-              },
-              {
-                '@type': 'Question',
-                name: 'Are questions updated regularly?',
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: 'Yes, new quizzes and questions can be added regularly through the admin panel, so users can get fresh practice content.',
-                },
-              },
-            ],
-          }).replace(/</g, '\\u003c'),
-        }}
-      />
-
-      <main className={styles.page}>
-        <section className={styles.hero}>
-          <div className="container">
-            <div className={styles.heroGrid}>
-              <div className={styles.heroContent}>
-                <span className={styles.badge}>
-                  {currentCategory?.icon || '📚'} Quiz Category
-                </span>
-
-                <h1 className={styles.title}>{categoryName} Quiz</h1>
-
-                <p className={styles.subtitle}>
-                  {currentCategory?.description ||
-                    `Play ${categoryName} quizzes online, practice important questions, improve your knowledge and track your quiz progress on GyaanBucks.`}
-                </p>
-
-                <div className={styles.actions}>
-                  <Link href="/categories" className={styles.secondaryBtn}>
-                    View All Categories
-                  </Link>
-
-                  <Link href="/quizzes" className={styles.primaryBtn}>
-                    Browse All Quizzes
-                  </Link>
-                </div>
-              </div>
-
-              <div className={styles.heroPanel}>
-                <div className={styles.heroIcon}>
-                  {currentCategory?.icon || '📚'}
-                </div>
-                <span>Practice Mode</span>
-                <h2>{categoryQuizzes.length}</h2>
-                <p>
-                  {categoryQuizzes.length === 1
-                    ? 'quiz available in this category'
-                    : 'quizzes available in this category'}
-                </p>
-              </div>
-            </div>
+        <section className={styles.introduction}>
+          <div className={styles.introductionCopy}>
+            <p className={styles.eyebrow}>{category ? 'Published calculator category' : 'Retained historical route'}</p>
+            <h1>{pageName}</h1>
+            <p>{category?.description ?? 'This former category URL is retained so historical links continue to resolve. The current website is focused on calculator tools.'}</p>
           </div>
+          {category && (
+            <div className={styles.categorySummary} role="group" aria-label="Category summary">
+              <span aria-hidden="true"><CategoryIcon id={category.id}/></span>
+              <strong>{calculators.length}</strong>
+              <small>published calculator{calculators.length === 1 ? '' : 's'}</small>
+            </div>
+          )}
         </section>
 
-        <section className={styles.contentSection}>
-          <div className="container">
-            <div className={styles.layout}>
-              <div className={styles.mainContent}>
-                <div className={styles.sectionHeader}>
-                  <div>
-                    <span className={styles.sectionLabel}>
-                      Practice Library
+        {category ? (
+          <div className={styles.content}>
+            <section className={styles.toolsSection} aria-labelledby="category-tools-title">
+              <div className={styles.sectionHeading}>
+                <h2 id="category-tools-title">Available {category.name}</h2>
+                <p>Every calculator below is implemented and publicly available.</p>
+              </div>
+              <div className={styles.calculatorGrid}>
+                {calculators.map((calculator) => (
+                  <Link key={calculator.id} href={calculator.route} className={styles.calculatorCard} data-category-calculator={calculator.id}>
+                    <span className={styles.calculatorIcon} aria-hidden="true"><CategoryIcon id={calculator.category}/></span>
+                    <span className={styles.calculatorCopy}>
+                      <strong>{calculator.title}</strong>
+                      <span>{calculator.shortDescription}</span>
                     </span>
-                    <h2>{categoryName} Practice Quizzes</h2>
-                  </div>
-                  <p>
-                    Select a quiz, answer questions within time and improve your
-                    preparation with regular practice.
-                  </p>
-                </div>
-
-                {categoryQuizzes.length > 0 ? (
-                  <div className={styles.grid}>
-                    {categoryQuizzes.map((quiz, index) => (
-                      <Link
-                        key={quiz.id}
-                        href={`/quiz-play/${quiz.slug}`}
-                        className={styles.card}
-                      >
-                        <div className={styles.cardTop}>
-                          <div className={styles.cardIcon}>
-                            {currentCategory?.icon || '🧠'}
-                          </div>
-                          <span>Quiz {index + 1}</span>
-                        </div>
-
-                        <h3>{quiz.title}</h3>
-                        <p>{quiz.subtitle}</p>
-
-                        <div className={styles.cardFooter}>
-                          <strong>Start Quiz</strong>
-                          <span>→</span>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                ) : (
-                  <div className={styles.emptyBox}>
-                    <div className={styles.emptyIcon}>🔎</div>
-                    <h3>No quizzes found yet</h3>
-                    <p>
-                      This category does not have published quizzes yet. You can
-                      explore all quizzes or browse other learning categories.
-                    </p>
-                    <Link href="/quizzes" className={styles.primaryBtn}>
-                      Browse All Quizzes
-                    </Link>
-                  </div>
-                )}
-
-                <div className={styles.content}>
-                  <span className={styles.sectionLabel}>Learning Guide</span>
-                  <h2>About {categoryName} Quizzes</h2>
-                  <p>
-                    {categoryName} quizzes on GyaanBucks help you practice
-                    important questions, improve speed and build better
-                    knowledge through online quiz attempts. These quizzes are
-                    useful for students, exam preparation users and general
-                    knowledge learners.
-                  </p>
-
-                  <div className={styles.highlightBox}>
-                    <h3>Why play {categoryName} quizzes?</h3>
-                    <ul>
-                      <li>Practice topic-wise quiz questions online.</li>
-                      <li>Improve accuracy with regular attempts.</li>
-                      <li>Use free quizzes for learning and revision.</li>
-                      <li>Track your score and improve your preparation.</li>
-                    </ul>
-                  </div>
-
-                  <h3>{categoryName} Quiz FAQs</h3>
-
-                  <div className={styles.faqList}>
-                    <div>
-                      <h4>Is this {categoryName} quiz free?</h4>
-                      <p>
-                        Yes, you can play {categoryName} quizzes online on
-                        GyaanBucks for free.
-                      </p>
-                    </div>
-
-                    <div>
-                      <h4>How does the quiz system work?</h4>
-                      <p>
-                        You can practice quizzes, answer questions, check your
-                        score and improve your knowledge through regular
-                        attempts.
-                      </p>
-                    </div>
-
-                    <div>
-                      <h4>Are questions updated regularly?</h4>
-                      <p>
-                        GyaanBucks can add new quizzes and questions through the
-                        admin panel, so users can get fresh practice content.
-                      </p>
-                    </div>
-                  </div>
-                </div>
+                    <span className={styles.openAction}>Open →</span>
+                  </Link>
+                ))}
               </div>
+            </section>
+            <AdSlot placement="category-after-tools" />
+            <RelatedGuides calculatorIds={calculators.map(item=>item.id)} />
 
-              <aside className={styles.sidebar}>
-                <div className={styles.sidebarBox}>
-                  <h3>Popular Categories</h3>
-
-                  <div className={styles.sidebarLinks}>
-                    {categories.map((category) => (
-                      <Link
-                        key={category.id}
-                        href={`/categories/${slugify(category.name)}`}
-                        className={`${styles.sidebarItem} ${
-                          slugify(category.name) === slug
-                            ? styles.activeSidebarItem
-                            : ''
-                        }`}
-                      >
-                        <span>{category.icon || '📚'}</span>
-                        <strong>{category.name}</strong>
-                      </Link>
-                    ))}
-                  </div>
+            {editorial && (
+              <section className={styles.guide} aria-labelledby="category-guide-title">
+                <div className={styles.sectionHeading}>
+                  <h2 id="category-guide-title">Using {category.name}</h2>
+                  <p>{editorial.purpose}</p>
                 </div>
-
-                <div className={styles.sidebarBox}>
-                  <h3>Related Quizzes</h3>
-
-                  <div className={styles.sidebarLinks}>
-                    {relatedQuizzes.length > 0 ? (
-                      relatedQuizzes.map((quiz) => (
-                        <Link
-                          key={quiz.id}
-                          href={`/quiz-play/${quiz.slug}`}
-                          className={styles.sidebarTextLink}
-                        >
-                          {quiz.title}
-                        </Link>
-                      ))
-                    ) : (
-                      <p className={styles.sidebarEmpty}>
-                        More quizzes coming soon.
-                      </p>
-                    )}
-                  </div>
+                <div className={styles.guideGrid}>
+                  <article>
+                    <h3>Who these tools are for</h3>
+                    <p>{editorial.intendedAudience}</p>
+                  </article>
+                  <article>
+                    <h3>Choose a tool</h3>
+                    <p>{editorial.selectionGuidance}</p>
+                  </article>
+                  <article>
+                    <h3>Common calculations</h3>
+                    <ul>{editorial.commonCalculations.map((item) => <li key={item}>{item}</li>)}</ul>
+                  </article>
+                  <article className={styles.limitation}>
+                    <h3>Important limitations</h3>
+                    <p>{editorial.limitations}</p>
+                  </article>
                 </div>
+              </section>
+            )}
 
-                <div className={styles.sidebarBox}>
-                  <h3>Popular Tools</h3>
+            <section className={styles.related} aria-labelledby="related-categories-title">
+              <div className={styles.sectionHeading}>
+                <h2 id="related-categories-title">Explore related categories</h2>
+              </div>
+              <div className={styles.relatedLinks}>
+                {relatedCategories.map((related) => (
+                  <Link key={related.id} href={related.route}>
+                    <span aria-hidden="true"><CategoryIcon id={related.id}/></span>
+                    <span><strong>{related.name}</strong><small>{related.calculatorCount} published</small></span>
+                  </Link>
+                ))}
+              </div>
+            </section>
 
-                  <div className={styles.sidebarLinks}>
-                    <Link
-                      href="/tools/age-calculator"
-                      className={styles.sidebarTextLink}
-                    >
-                      Age Calculator
-                    </Link>
-                    <Link
-                      href="/tools/love-calculator"
-                      className={styles.sidebarTextLink}
-                    >
-                      Love Calculator
-                    </Link>
-                    <Link href="/tools" className={styles.sidebarTextLink}>
-                      All Online Tools
-                    </Link>
-                  </div>
+            {editorial && editorial.faqs.length > 0 && (
+              <section className={styles.faq} aria-labelledby="category-faq-title">
+                <div className={styles.sectionHeading}><h2 id="category-faq-title">{category.name} FAQ</h2></div>
+                <div className={styles.faqGrid}>
+                  {editorial.faqs.map((faq) => (
+                    <article key={faq.question}><h3>{faq.question}</h3><p>{faq.answer}</p></article>
+                  ))}
                 </div>
-              </aside>
-            </div>
+              </section>
+            )}
           </div>
-        </section>
+        ) : (
+          <section className={styles.legacyActions}>
+            <Link href="/categories">View Calculator Categories</Link>
+            <Link href="/tools">Browse All Calculators</Link>
+          </section>
+        )}
       </main>
-
+      {faqSchema && (
+        <script id={`category-${slug}-faq-schema`} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      )}
       <Footer />
     </>
   );

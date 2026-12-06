@@ -1,0 +1,34 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/profit-margin/layout,_N_T_/profit-margin/page,_N_T_/profit-margin"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/profit-margin/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/76b39b4640e3a50e2631d62f48892b52d296b1e31783f334eb2b29221df19709/$/profit-margin",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/profit-margin/page"
+    },
+    "isFallback": false
+  }
+}

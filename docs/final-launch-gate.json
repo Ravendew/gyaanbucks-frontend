@@ -1,0 +1,124 @@
+{
+  "ready": true,
+  "inventoryValid": true,
+  "candidateCount": 19,
+  "approvedCount": 19,
+  "metadataIssues": [],
+  "results": [
+    {
+      "id": "stripe-fee",
+      "recordedEvidence": true,
+      "eligible": true,
+      "issues": []
+    },
+    {
+      "id": "paypal-goods-services-fee",
+      "recordedEvidence": true,
+      "eligible": true,
+      "issues": []
+    },
+    {
+      "id": "ebay-seller-fee-profit",
+      "recordedEvidence": true,
+      "eligible": true,
+      "issues": []
+    },
+    {
+      "id": "etsy-fee-profit",
+      "recordedEvidence": true,
+      "eligible": true,
+      "issues": []
+    },
+    {
+      "id": "shopify-profit-margin",
+      "recordedEvidence": true,
+      "eligible": true,
+      "issues": []
+    },
+    {
+      "id": "depop-fee",
+      "recordedEvidence": true,
+      "eligible": true,
+      "issues": []
+    },
+    {
+      "id": "amazon-fba-fee-profit",
+      "recordedEvidence": true,
+      "eligible": true,
+      "issues": []
+    },
+    {
+      "id": "youtube-money-rpm-earnings",
+      "recordedEvidence": true,
+      "eligible": true,
+      "issues": []
+    },
+    {
+      "id": "tiktok-creator-rewards",
+      "recordedEvidence": true,
+      "eligible": true,
+      "issues": []
+    },
+    {
+      "id": "instagram-engagement-rate",
+      "recordedEvidence": true,
+      "eligible": true,
+      "issues": []
+    },
+    {
+      "id": "influencer-engagement-rate",
+      "recordedEvidence": true,
+      "eligible": true,
+      "issues": []
+    },
+    {
+      "id": "tiktok-engagement-rate",
+      "recordedEvidence": true,
+      "eligible": true,
+      "issues": []
+    },
+    {
+      "id": "instagram-money-sponsorship",
+      "recordedEvidence": true,
+      "eligible": true,
+      "issues": []
+    },
+    {
+      "id": "profit-margin",
+      "recordedEvidence": true,
+      "eligible": true,
+      "issues": []
+    },
+    {
+      "id": "markup",
+      "recordedEvidence": true,
+      "eligible": true,
+      "issues": []
+    },
+    {
+      "id": "roi",
+      "recordedEvidence": true,
+      "eligible": true,
+      "issues": []
+    },
+    {
+      "id": "break-even-roas",
+      "recordedEvidence": true,
+      "eligible": true,
+      "issues": []
+    },
+    {
+      "id": "customer-lifetime-value",
+      "recordedEvidence": true,
+      "eligible": true,
+      "issues": []
+    },
+    {
+      "id": "customer-acquisition-cost",
+      "recordedEvidence": true,
+      "eligible": true,
+      "issues": []
+    }
+  ],
+  "limitations": "Recorded evidence is supplied by actual reviewers; this validator does not perform browser, accessibility, live fee or human reviews."
+}

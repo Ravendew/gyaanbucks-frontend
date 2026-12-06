@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import ToolPageLayout from '@/components/ToolPageLayout/ToolPageLayout';
 import DateDifferenceClient from './DateDifferenceClient';
 import styles from './page.module.css';
@@ -113,8 +112,8 @@ export default function DateDifferencePage() {
   );
 
   return (
-    <ToolPageLayout hero={hero}>
-      <Script
+    <ToolPageLayout hero={hero} calculatorId="date-difference">
+      <script
         id="date-difference-webapplication-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -122,7 +121,7 @@ export default function DateDifferencePage() {
         }}
       />
 
-      <Script
+      <script
         id="date-difference-faq-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -243,9 +242,7 @@ export default function DateDifferencePage() {
 
         <h2>Learning Value of Date Difference</h2>
         <p>
-          GyaanBucks focuses on quizzes, learning tools, knowledge improvement
-          and practical calculation utilities. This date calculator supports
-          that goal by turning calendar logic into an easy learning experience.
+          This date calculator turns calendar logic into an easy learning experience.
           By seeing the result in different formats, users can understand how
           time can be measured in multiple ways.
         </p>

@@ -1,6 +1,12 @@
 'use client';
 
 import { useState } from 'react';
+import {
+  calendarDifference,
+  daysUntilNextBirthday,
+  parseIsoDate,
+  todayAsPlainDate,
+} from '@/lib/dateCalculations';
 import styles from './page.module.css';
 
 type AgeResult = {
@@ -12,50 +18,17 @@ type AgeResult = {
 };
 
 function calculateAge(dob: string): AgeResult | null {
-  if (!dob) return null;
+  const birthDate = parseIsoDate(dob);
+  const today = todayAsPlainDate();
+  if (!birthDate) return null;
 
-  const birthDate = new Date(dob);
-  const today = new Date();
+  const difference = calendarDifference(birthDate, today);
+  if (!difference) return null;
 
-  if (birthDate > today) return null;
-
-  let years = today.getFullYear() - birthDate.getFullYear();
-  let months = today.getMonth() - birthDate.getMonth();
-  let days = today.getDate() - birthDate.getDate();
-
-  if (days < 0) {
-    months -= 1;
-    const previousMonth = new Date(today.getFullYear(), today.getMonth(), 0);
-    days += previousMonth.getDate();
-  }
-
-  if (months < 0) {
-    years -= 1;
-    months += 12;
-  }
-
-  const diffTime = today.getTime() - birthDate.getTime();
-  const totalDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-
-  let nextBirthday = new Date(
-    today.getFullYear(),
-    birthDate.getMonth(),
-    birthDate.getDate(),
-  );
-
-  if (nextBirthday < today) {
-    nextBirthday = new Date(
-      today.getFullYear() + 1,
-      birthDate.getMonth(),
-      birthDate.getDate(),
-    );
-  }
-
-  const nextBirthdayDays = Math.ceil(
-    (nextBirthday.getTime() - today.getTime()) / (1000 * 60 * 60 * 24),
-  );
-
-  return { years, months, days, totalDays, nextBirthdayDays };
+  return {
+    ...difference,
+    nextBirthdayDays: daysUntilNextBirthday(birthDate, today),
+  };
 }
 
 export default function AgeCalculatorClient() {

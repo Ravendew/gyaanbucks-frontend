@@ -1,6 +1,11 @@
 'use client';
 
 import { useState } from 'react';
+import {
+  parseIsoDate,
+  signedDaysBetween,
+  todayAsPlainDate,
+} from '@/lib/dateCalculations';
 import styles from './page.module.css';
 
 type Result = {
@@ -15,16 +20,10 @@ function calculateDaysUntil(
   targetDateValue: string,
   eventName: string,
 ): Result | null {
-  if (!targetDateValue) return null;
+  const targetDate = parseIsoDate(targetDateValue);
+  if (!targetDate) return null;
 
-  const today = new Date();
-  const targetDate = new Date(targetDateValue);
-
-  today.setHours(0, 0, 0, 0);
-  targetDate.setHours(0, 0, 0, 0);
-
-  const diffMs = targetDate.getTime() - today.getTime();
-  const totalDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+  const totalDays = signedDaysBetween(todayAsPlainDate(), targetDate);
 
   const absoluteDays = Math.abs(totalDays);
   const totalWeeks = Math.floor(absoluteDays / 7);

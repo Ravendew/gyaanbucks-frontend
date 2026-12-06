@@ -1,0 +1,535 @@
+{
+  "ready": false,
+  "inventoryValid": true,
+  "candidateCount": 19,
+  "approvedCount": 0,
+  "metadataIssues": [],
+  "results": [
+    {
+      "id": "stripe-fee",
+      "recordedEvidence": false,
+      "eligible": false,
+      "issues": [
+        {
+          "code": "human-review-missing",
+          "message": "Genuine human editorial acceptance is required."
+        },
+        {
+          "code": "owner-approval-missing",
+          "message": "Explicit recorded owner publication approval is required."
+        }
+      ]
+    },
+    {
+      "id": "paypal-goods-services-fee",
+      "recordedEvidence": false,
+      "eligible": false,
+      "issues": [
+        {
+          "code": "browser-tests-missing",
+          "message": "Browser validation must pass."
+        },
+        {
+          "code": "accessibility-tests-missing",
+          "message": "Accessibility validation must pass."
+        },
+        {
+          "code": "schema-tests-missing",
+          "message": "Structured-data validation must pass."
+        },
+        {
+          "code": "human-review-missing",
+          "message": "Genuine human editorial acceptance is required."
+        },
+        {
+          "code": "owner-approval-missing",
+          "message": "Explicit recorded owner publication approval is required."
+        }
+      ]
+    },
+    {
+      "id": "ebay-seller-fee-profit",
+      "recordedEvidence": false,
+      "eligible": false,
+      "issues": [
+        {
+          "code": "browser-tests-missing",
+          "message": "Browser validation must pass."
+        },
+        {
+          "code": "accessibility-tests-missing",
+          "message": "Accessibility validation must pass."
+        },
+        {
+          "code": "schema-tests-missing",
+          "message": "Structured-data validation must pass."
+        },
+        {
+          "code": "human-review-missing",
+          "message": "Genuine human editorial acceptance is required."
+        },
+        {
+          "code": "owner-approval-missing",
+          "message": "Explicit recorded owner publication approval is required."
+        }
+      ]
+    },
+    {
+      "id": "etsy-fee-profit",
+      "recordedEvidence": false,
+      "eligible": false,
+      "issues": [
+        {
+          "code": "source-market-mismatch",
+          "message": "Source market is outside calculator coverage: GLOBAL."
+        },
+        {
+          "code": "source-market-mismatch",
+          "message": "Source market is outside calculator coverage: GLOBAL."
+        },
+        {
+          "code": "source-market-mismatch",
+          "message": "Source market is outside calculator coverage: GLOBAL."
+        },
+        {
+          "code": "source-market-mismatch",
+          "message": "Source market is outside calculator coverage: GLOBAL."
+        },
+        {
+          "code": "source-market-mismatch",
+          "message": "Source market is outside calculator coverage: GLOBAL."
+        },
+        {
+          "code": "source-market-mismatch",
+          "message": "Source market is outside calculator coverage: GLOBAL."
+        },
+        {
+          "code": "browser-tests-missing",
+          "message": "Browser validation must pass."
+        },
+        {
+          "code": "accessibility-tests-missing",
+          "message": "Accessibility validation must pass."
+        },
+        {
+          "code": "schema-tests-missing",
+          "message": "Structured-data validation must pass."
+        },
+        {
+          "code": "human-review-missing",
+          "message": "Genuine human editorial acceptance is required."
+        },
+        {
+          "code": "owner-approval-missing",
+          "message": "Explicit recorded owner publication approval is required."
+        }
+      ]
+    },
+    {
+      "id": "shopify-profit-margin",
+      "recordedEvidence": false,
+      "eligible": false,
+      "issues": [
+        {
+          "code": "browser-tests-missing",
+          "message": "Browser validation must pass."
+        },
+        {
+          "code": "accessibility-tests-missing",
+          "message": "Accessibility validation must pass."
+        },
+        {
+          "code": "schema-tests-missing",
+          "message": "Structured-data validation must pass."
+        },
+        {
+          "code": "human-review-missing",
+          "message": "Genuine human editorial acceptance is required."
+        },
+        {
+          "code": "owner-approval-missing",
+          "message": "Explicit recorded owner publication approval is required."
+        }
+      ]
+    },
+    {
+      "id": "depop-fee",
+      "recordedEvidence": false,
+      "eligible": false,
+      "issues": [
+        {
+          "code": "browser-tests-missing",
+          "message": "Browser validation must pass."
+        },
+        {
+          "code": "accessibility-tests-missing",
+          "message": "Accessibility validation must pass."
+        },
+        {
+          "code": "schema-tests-missing",
+          "message": "Structured-data validation must pass."
+        },
+        {
+          "code": "human-review-missing",
+          "message": "Genuine human editorial acceptance is required."
+        },
+        {
+          "code": "owner-approval-missing",
+          "message": "Explicit recorded owner publication approval is required."
+        }
+      ]
+    },
+    {
+      "id": "amazon-fba-fee-profit",
+      "recordedEvidence": false,
+      "eligible": false,
+      "issues": [
+        {
+          "code": "browser-tests-missing",
+          "message": "Browser validation must pass."
+        },
+        {
+          "code": "accessibility-tests-missing",
+          "message": "Accessibility validation must pass."
+        },
+        {
+          "code": "schema-tests-missing",
+          "message": "Structured-data validation must pass."
+        },
+        {
+          "code": "human-review-missing",
+          "message": "Genuine human editorial acceptance is required."
+        },
+        {
+          "code": "owner-approval-missing",
+          "message": "Explicit recorded owner publication approval is required."
+        }
+      ]
+    },
+    {
+      "id": "youtube-money-rpm-earnings",
+      "recordedEvidence": false,
+      "eligible": false,
+      "issues": [
+        {
+          "code": "browser-tests-missing",
+          "message": "Browser validation must pass."
+        },
+        {
+          "code": "accessibility-tests-missing",
+          "message": "Accessibility validation must pass."
+        },
+        {
+          "code": "schema-tests-missing",
+          "message": "Structured-data validation must pass."
+        },
+        {
+          "code": "human-review-missing",
+          "message": "Genuine human editorial acceptance is required."
+        },
+        {
+          "code": "owner-approval-missing",
+          "message": "Explicit recorded owner publication approval is required."
+        }
+      ]
+    },
+    {
+      "id": "tiktok-creator-rewards",
+      "recordedEvidence": false,
+      "eligible": false,
+      "issues": [
+        {
+          "code": "browser-tests-missing",
+          "message": "Browser validation must pass."
+        },
+        {
+          "code": "accessibility-tests-missing",
+          "message": "Accessibility validation must pass."
+        },
+        {
+          "code": "schema-tests-missing",
+          "message": "Structured-data validation must pass."
+        },
+        {
+          "code": "human-review-missing",
+          "message": "Genuine human editorial acceptance is required."
+        },
+        {
+          "code": "owner-approval-missing",
+          "message": "Explicit recorded owner publication approval is required."
+        }
+      ]
+    },
+    {
+      "id": "instagram-engagement-rate",
+      "recordedEvidence": false,
+      "eligible": false,
+      "issues": [
+        {
+          "code": "browser-tests-missing",
+          "message": "Browser validation must pass."
+        },
+        {
+          "code": "accessibility-tests-missing",
+          "message": "Accessibility validation must pass."
+        },
+        {
+          "code": "schema-tests-missing",
+          "message": "Structured-data validation must pass."
+        },
+        {
+          "code": "human-review-missing",
+          "message": "Genuine human editorial acceptance is required."
+        },
+        {
+          "code": "owner-approval-missing",
+          "message": "Explicit recorded owner publication approval is required."
+        }
+      ]
+    },
+    {
+      "id": "influencer-engagement-rate",
+      "recordedEvidence": false,
+      "eligible": false,
+      "issues": [
+        {
+          "code": "browser-tests-missing",
+          "message": "Browser validation must pass."
+        },
+        {
+          "code": "accessibility-tests-missing",
+          "message": "Accessibility validation must pass."
+        },
+        {
+          "code": "schema-tests-missing",
+          "message": "Structured-data validation must pass."
+        },
+        {
+          "code": "human-review-missing",
+          "message": "Genuine human editorial acceptance is required."
+        },
+        {
+          "code": "owner-approval-missing",
+          "message": "Explicit recorded owner publication approval is required."
+        }
+      ]
+    },
+    {
+      "id": "tiktok-engagement-rate",
+      "recordedEvidence": false,
+      "eligible": false,
+      "issues": [
+        {
+          "code": "browser-tests-missing",
+          "message": "Browser validation must pass."
+        },
+        {
+          "code": "accessibility-tests-missing",
+          "message": "Accessibility validation must pass."
+        },
+        {
+          "code": "schema-tests-missing",
+          "message": "Structured-data validation must pass."
+        },
+        {
+          "code": "human-review-missing",
+          "message": "Genuine human editorial acceptance is required."
+        },
+        {
+          "code": "owner-approval-missing",
+          "message": "Explicit recorded owner publication approval is required."
+        }
+      ]
+    },
+    {
+      "id": "instagram-money-sponsorship",
+      "recordedEvidence": false,
+      "eligible": false,
+      "issues": [
+        {
+          "code": "browser-tests-missing",
+          "message": "Browser validation must pass."
+        },
+        {
+          "code": "accessibility-tests-missing",
+          "message": "Accessibility validation must pass."
+        },
+        {
+          "code": "schema-tests-missing",
+          "message": "Structured-data validation must pass."
+        },
+        {
+          "code": "human-review-missing",
+          "message": "Genuine human editorial acceptance is required."
+        },
+        {
+          "code": "owner-approval-missing",
+          "message": "Explicit recorded owner publication approval is required."
+        }
+      ]
+    },
+    {
+      "id": "profit-margin",
+      "recordedEvidence": false,
+      "eligible": false,
+      "issues": [
+        {
+          "code": "browser-tests-missing",
+          "message": "Browser validation must pass."
+        },
+        {
+          "code": "accessibility-tests-missing",
+          "message": "Accessibility validation must pass."
+        },
+        {
+          "code": "schema-tests-missing",
+          "message": "Structured-data validation must pass."
+        },
+        {
+          "code": "human-review-missing",
+          "message": "Genuine human editorial acceptance is required."
+        },
+        {
+          "code": "owner-approval-missing",
+          "message": "Explicit recorded owner publication approval is required."
+        }
+      ]
+    },
+    {
+      "id": "markup",
+      "recordedEvidence": false,
+      "eligible": false,
+      "issues": [
+        {
+          "code": "browser-tests-missing",
+          "message": "Browser validation must pass."
+        },
+        {
+          "code": "accessibility-tests-missing",
+          "message": "Accessibility validation must pass."
+        },
+        {
+          "code": "schema-tests-missing",
+          "message": "Structured-data validation must pass."
+        },
+        {
+          "code": "human-review-missing",
+          "message": "Genuine human editorial acceptance is required."
+        },
+        {
+          "code": "owner-approval-missing",
+          "message": "Explicit recorded owner publication approval is required."
+        }
+      ]
+    },
+    {
+      "id": "roi",
+      "recordedEvidence": false,
+      "eligible": false,
+      "issues": [
+        {
+          "code": "browser-tests-missing",
+          "message": "Browser validation must pass."
+        },
+        {
+          "code": "accessibility-tests-missing",
+          "message": "Accessibility validation must pass."
+        },
+        {
+          "code": "schema-tests-missing",
+          "message": "Structured-data validation must pass."
+        },
+        {
+          "code": "human-review-missing",
+          "message": "Genuine human editorial acceptance is required."
+        },
+        {
+          "code": "owner-approval-missing",
+          "message": "Explicit recorded owner publication approval is required."
+        }
+      ]
+    },
+    {
+      "id": "break-even-roas",
+      "recordedEvidence": false,
+      "eligible": false,
+      "issues": [
+        {
+          "code": "browser-tests-missing",
+          "message": "Browser validation must pass."
+        },
+        {
+          "code": "accessibility-tests-missing",
+          "message": "Accessibility validation must pass."
+        },
+        {
+          "code": "schema-tests-missing",
+          "message": "Structured-data validation must pass."
+        },
+        {
+          "code": "human-review-missing",
+          "message": "Genuine human editorial acceptance is required."
+        },
+        {
+          "code": "owner-approval-missing",
+          "message": "Explicit recorded owner publication approval is required."
+        }
+      ]
+    },
+    {
+      "id": "customer-lifetime-value",
+      "recordedEvidence": false,
+      "eligible": false,
+      "issues": [
+        {
+          "code": "browser-tests-missing",
+          "message": "Browser validation must pass."
+        },
+        {
+          "code": "accessibility-tests-missing",
+          "message": "Accessibility validation must pass."
+        },
+        {
+          "code": "schema-tests-missing",
+          "message": "Structured-data validation must pass."
+        },
+        {
+          "code": "human-review-missing",
+          "message": "Genuine human editorial acceptance is required."
+        },
+        {
+          "code": "owner-approval-missing",
+          "message": "Explicit recorded owner publication approval is required."
+        }
+      ]
+    },
+    {
+      "id": "customer-acquisition-cost",
+      "recordedEvidence": false,
+      "eligible": false,
+      "issues": [
+        {
+          "code": "browser-tests-missing",
+          "message": "Browser validation must pass."
+        },
+        {
+          "code": "accessibility-tests-missing",
+          "message": "Accessibility validation must pass."
+        },
+        {
+          "code": "schema-tests-missing",
+          "message": "Structured-data validation must pass."
+        },
+        {
+          "code": "human-review-missing",
+          "message": "Genuine human editorial acceptance is required."
+        },
+        {
+          "code": "owner-approval-missing",
+          "message": "Explicit recorded owner publication approval is required."
+        }
+      ]
+    }
+  ],
+  "limitations": "Recorded evidence is supplied by actual reviewers; this validator does not perform browser, accessibility, live fee or human reviews."
+}

@@ -1,0 +1,34 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/engagement-rate/layout,_N_T_/engagement-rate/page,_N_T_/engagement-rate"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/engagement-rate/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/ecf138854bdc17e383bc667cf0b42be1f6baa5a0674d5b726e9c24c4c213f451/$/engagement-rate",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/engagement-rate/page"
+    },
+    "isFallback": false
+  }
+}

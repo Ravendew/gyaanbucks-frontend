@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import ToolPageLayout from '@/components/ToolPageLayout/ToolPageLayout';
 import AgeCalculatorClient from './AgeCalculatorClient';
 import styles from './page.module.css';
@@ -113,14 +112,14 @@ export default function AgeCalculatorPage() {
   );
 
   return (
-    <ToolPageLayout hero={hero}>
-      <Script
+    <ToolPageLayout hero={hero} calculatorId="age-calculator">
+      <script
         id="age-calculator-webapplication-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }}
       />
 
-      <Script
+      <script
         id="age-calculator-faq-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -197,10 +196,9 @@ export default function AgeCalculatorPage() {
 
         <h2>Age Calculator for Students and Learning</h2>
         <p>
-          GyaanBucks is focused on quizzes, learning tools, knowledge
-          improvement and progress tracking. This age calculator is part of that
-          learning utility system. Students can use it not only for practical
-          needs but also to understand how date-based calculations work.
+          GyaanBucks is focused on practical calculators with clear results.
+          Students can use this tool for practical needs and to understand how
+          date-based calculations work.
         </p>
 
         <p>
@@ -223,16 +221,17 @@ export default function AgeCalculatorPage() {
           <Link href="/tools/age-calculator/age-in-days">
             Age in Days Calculator
           </Link>
-          . For marks and score calculations, visit the{' '}
-          <Link href="/tools/percentage-calculator">Percentage Calculator</Link>
+          . For calendar gaps, visit the{' '}
+          <Link href="/tools/age-calculator/date-difference-calculator">
+            Date Difference Calculator
+          </Link>
           .
         </p>
 
         <p>
           You can also visit the <Link href="/tools">main tools page</Link> to
           explore all educational calculators. These tools are built to support
-          learning, not shortcuts. They help users understand numbers, dates,
-          percentages and eligibility calculations in a simple way.
+          clear date and eligibility calculations in a simple way.
         </p>
 
         <h2>Important Note</h2>

@@ -1,9 +1,11 @@
+import RelatedGuides from '@/components/cms/RelatedGuides';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
 import MortgageCalculatorClient from './MortgageCalculatorClient';
+import { getRelatedCalculators } from '@/data/calculatorRegistry';
+import { buildBreadcrumbSchema } from '@/lib/seo';
 import styles from './page.module.css';
 
 const pageUrl = 'https://gyaanbucks.com/tools/mortgage-calculator';
@@ -92,30 +94,13 @@ const faqSchema = {
   ],
 };
 
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    {
-      '@type': 'ListItem',
-      position: 1,
-      name: 'Home',
-      item: 'https://gyaanbucks.com',
-    },
-    {
-      '@type': 'ListItem',
-      position: 2,
-      name: 'Tools',
-      item: 'https://gyaanbucks.com/tools',
-    },
-    {
-      '@type': 'ListItem',
-      position: 3,
-      name: 'Mortgage Calculator',
-      item: pageUrl,
-    },
-  ],
-};
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: 'Home', path: '/' },
+  { name: 'Tools', path: '/tools' },
+  { name: 'Mortgage Calculator', path: '/tools/mortgage-calculator' },
+]);
+
+const relatedCalculators = getRelatedCalculators('mortgage-calculator');
 
 export default function MortgageCalculatorPage() {
   return (
@@ -123,12 +108,12 @@ export default function MortgageCalculatorPage() {
       <Header />
 
       <main className={styles.page}>
-        <Script
+        <script
           id="mortgage-faq-schema"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
-        <Script
+        <script
           id="mortgage-breadcrumb-schema"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
@@ -148,11 +133,11 @@ export default function MortgageCalculatorPage() {
 
             <div className={styles.heroLinks}>
               <Link href="/tools">All Calculators</Link>
-              <Link href="/tools/percentage-calculator">
-                Percentage Calculator
+              <Link href="/tools/age-calculator/date-difference-calculator">
+                Date Difference Calculator
               </Link>
               <Link href="/tools/age-calculator">Age Calculator</Link>
-              <Link href="/tools/school-admission-age-calculator">
+              <Link href="/tools/age-calculator/school-admission-age-calculator">
                 School Admission Age Calculator
               </Link>
             </div>
@@ -286,29 +271,14 @@ export default function MortgageCalculatorPage() {
             types of loans, a dedicated EMI or loan calculator may be better.
           </p>
 
-          <h2>Related Financial Calculators</h2>
+          <h2>Related Calculators</h2>
 
           <div className={styles.links}>
-            <Link href="/tools/mortgage-calculator">Mortgage Calculator</Link>
-            <Link href="/tools">Loan Calculator</Link>
-            <Link href="/tools">EMI Calculator</Link>
-            <Link href="/tools">Interest Calculator</Link>
-            <Link href="/tools">Compound Interest Calculator</Link>
-            <Link href="/tools">Investment Calculator</Link>
-            <Link href="/tools/percentage-calculator">
-              Percentage Calculator
-            </Link>
-            <Link href="/tools/age-calculator">Age Calculator</Link>
-            <Link href="/tools/age-calculator/date-difference-calculator">
-              Date Difference Calculator
-            </Link>
-            <Link href="/tools/age-calculator/days-until-calculator">
-              Days Until Calculator
-            </Link>
-            <Link href="/tools/school-admission-age-calculator">
-              School Admission Age Calculator
-            </Link>
-            <Link href="/tools/love-calculator">Love Calculator</Link>
+            {relatedCalculators.map((calculator) => (
+              <Link key={calculator.id} href={calculator.route}>
+                {calculator.title}
+              </Link>
+            ))}
           </div>
 
           <h2>Frequently Asked Questions</h2>
@@ -379,6 +349,7 @@ export default function MortgageCalculatorPage() {
             </div>
           </div>
         </section>
+      <RelatedGuides calculatorIds={["mortgage-calculator"]} />
       </main>
 
       <Footer />

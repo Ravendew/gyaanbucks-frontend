@@ -1,0 +1,195 @@
+{
+  "version": 3,
+  "pages404": true,
+  "appType": "app",
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "priority": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    }
+  ],
+  "headers": [],
+  "onMatchHeaders": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_global-error",
+      "regex": "^/_global\\-error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_global\\-error(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/amazon-fba",
+      "regex": "^/amazon\\-fba(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/amazon\\-fba(?:/)?$"
+    },
+    {
+      "page": "/break-even-roas",
+      "regex": "^/break\\-even\\-roas(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/break\\-even\\-roas(?:/)?$"
+    },
+    {
+      "page": "/customer-acquisition-cost",
+      "regex": "^/customer\\-acquisition\\-cost(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/customer\\-acquisition\\-cost(?:/)?$"
+    },
+    {
+      "page": "/customer-lifetime-value",
+      "regex": "^/customer\\-lifetime\\-value(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/customer\\-lifetime\\-value(?:/)?$"
+    },
+    {
+      "page": "/depop",
+      "regex": "^/depop(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/depop(?:/)?$"
+    },
+    {
+      "page": "/ebay",
+      "regex": "^/ebay(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/ebay(?:/)?$"
+    },
+    {
+      "page": "/engagement-rate",
+      "regex": "^/engagement\\-rate(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/engagement\\-rate(?:/)?$"
+    },
+    {
+      "page": "/engine",
+      "regex": "^/engine(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/engine(?:/)?$"
+    },
+    {
+      "page": "/etsy",
+      "regex": "^/etsy(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/etsy(?:/)?$"
+    },
+    {
+      "page": "/instagram-engagement",
+      "regex": "^/instagram\\-engagement(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/instagram\\-engagement(?:/)?$"
+    },
+    {
+      "page": "/instagram-money",
+      "regex": "^/instagram\\-money(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/instagram\\-money(?:/)?$"
+    },
+    {
+      "page": "/markup",
+      "regex": "^/markup(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/markup(?:/)?$"
+    },
+    {
+      "page": "/paypal",
+      "regex": "^/paypal(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/paypal(?:/)?$"
+    },
+    {
+      "page": "/profit-margin",
+      "regex": "^/profit\\-margin(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/profit\\-margin(?:/)?$"
+    },
+    {
+      "page": "/publication",
+      "regex": "^/publication(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/publication(?:/)?$"
+    },
+    {
+      "page": "/release-preview",
+      "regex": "^/release\\-preview(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/release\\-preview(?:/)?$"
+    },
+    {
+      "page": "/roi",
+      "regex": "^/roi(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/roi(?:/)?$"
+    },
+    {
+      "page": "/shopify",
+      "regex": "^/shopify(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/shopify(?:/)?$"
+    },
+    {
+      "page": "/stripe",
+      "regex": "^/stripe(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/stripe(?:/)?$"
+    },
+    {
+      "page": "/tiktok",
+      "regex": "^/tiktok(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/tiktok(?:/)?$"
+    },
+    {
+      "page": "/tiktok-engagement",
+      "regex": "^/tiktok\\-engagement(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/tiktok\\-engagement(?:/)?$"
+    },
+    {
+      "page": "/youtube",
+      "regex": "^/youtube(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/youtube(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": false,
+    "dynamicRSCPrerender": false
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}

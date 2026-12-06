@@ -126,7 +126,7 @@
   background: rgba(248, 197, 44, 0.28);
 }
 
-.rewardIcon {
+.compassIcon {
   width: 76px;
   height: 76px;
   border-radius: 24px;
@@ -154,37 +154,6 @@
   color: rgba(255, 255, 255, 0.82);
   line-height: 1.7;
   font-weight: 500;
-}
-
-.statsBox {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin-top: 26px;
-}
-
-.statsBox div {
-  border-radius: 20px;
-  padding: 18px;
-  background: rgba(255, 255, 255, 0.13);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-.statsBox strong {
-  display: block;
-  font-size: 24px;
-  color: #f8c52c;
-  font-weight: 950;
-}
-
-.statsBox span {
-  display: block;
-  margin-top: 5px;
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.78);
-  font-weight: 700;
 }
 
 .stepsSection {
@@ -287,83 +256,8 @@
   font-weight: 500;
 }
 
-.benefitsSection {
-  padding: 0 0 78px;
-}
-
-.benefitsCard {
-  display: grid;
-  grid-template-columns: 1fr 0.9fr;
-  gap: 34px;
-  align-items: center;
-  padding: 36px;
-  border-radius: 34px;
-  background:
-    linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.96),
-      rgba(236, 253, 245, 0.96)
-    ),
-    #ffffff;
-  border: 1px solid rgba(22, 163, 74, 0.16);
-  box-shadow: 0 26px 70px rgba(16, 24, 39, 0.1);
-}
-
-.benefitsCard h2 {
-  margin: 18px 0 12px;
-  color: #101827;
-  font-size: clamp(28px, 4vw, 44px);
-  line-height: 1.12;
-  letter-spacing: -1px;
-  font-weight: 950;
-}
-
-.benefitsCard p {
-  margin: 0;
-  color: #6b7280;
-  font-size: 16px;
-  line-height: 1.7;
-  font-weight: 500;
-}
-
-.benefitsList {
-  display: grid;
-  gap: 14px;
-}
-
-.benefitItem {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 16px;
-  border-radius: 20px;
-  background: #ffffff;
-  border: 1px solid rgba(22, 163, 74, 0.14);
-  box-shadow: 0 14px 32px rgba(16, 24, 39, 0.06);
-}
-
-.benefitItem span {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
-  color: #ffffff;
-  background: linear-gradient(135deg, #16a34a, #065f46);
-  font-size: 15px;
-  font-weight: 950;
-}
-
-.benefitItem p {
-  color: #101827;
-  font-size: 15px;
-  font-weight: 800;
-}
-
 @media (max-width: 1024px) {
-  .heroGrid,
-  .benefitsCard {
+  .heroGrid {
     grid-template-columns: 1fr;
   }
 
@@ -403,10 +297,6 @@
     border-radius: 26px;
   }
 
-  .statsBox {
-    grid-template-columns: 1fr;
-  }
-
   .stepsSection {
     padding: 54px 0;
   }
@@ -419,12 +309,6 @@
     min-height: auto;
   }
 
-  .benefitsSection {
-    padding-bottom: 56px;
-  }
-
-  .benefitsCard {
-    padding: 24px;
-    border-radius: 26px;
-  }
 }
+
+.sectionHeader span, .stepNumber { color: #065f46; }

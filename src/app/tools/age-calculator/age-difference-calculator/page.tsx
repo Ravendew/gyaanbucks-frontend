@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import ToolPageLayout from '@/components/ToolPageLayout/ToolPageLayout';
 import AgeDifferenceClient from './AgeDifferenceClient';
 import styles from './page.module.css';
@@ -113,8 +112,8 @@ export default function AgeDifferencePage() {
   );
 
   return (
-    <ToolPageLayout hero={hero}>
-      <Script
+    <ToolPageLayout hero={hero} calculatorId="age-difference">
+      <script
         id="age-difference-webapplication-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -122,7 +121,7 @@ export default function AgeDifferencePage() {
         }}
       />
 
-      <Script
+      <script
         id="age-difference-faq-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -237,9 +236,8 @@ export default function AgeDifferencePage() {
 
         <h2>Learning Value of Comparing Two Ages</h2>
         <p>
-          GyaanBucks focuses on quizzes, learning tools, knowledge improvement
-          and practical progress tracking. This calculator supports learning by
-          showing how date comparison works in real life. Students can observe
+          This calculator supports learning by showing how date comparison
+          works in real life. Students can observe
           how years, months and days are borrowed and adjusted while comparing
           two dates.
         </p>

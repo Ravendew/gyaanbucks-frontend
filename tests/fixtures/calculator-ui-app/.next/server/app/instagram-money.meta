@@ -1,0 +1,34 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/instagram-money/layout,_N_T_/instagram-money/page,_N_T_/instagram-money"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/instagram-money/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/a8cae3119555adf84bee29bf528236f826ae54b305103a799262d9c075dd1d33/$/instagram-money",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/instagram-money/page"
+    },
+    "isFallback": false
+  }
+}

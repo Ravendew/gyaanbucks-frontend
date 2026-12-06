@@ -1,0 +1,36 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/3qfy96eoyh-ek.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+b:"/_next/static/chunks/0a90a47j4d9r0.js"
+c:"/_next/static/chunks/3baek-vtket91.js"
+d:"/_next/static/chunks/3bdvnxth4gy74.js"
+e:"CustomerEconomics"
+f:I[22579,["$2","$b","$c","$d"],"$e"]
+10:I[22016,["$2","$b","$c","$d"],""]
+15:"ViewportBoundary"
+16:I[97367,["$2"],"$15"]
+17:"MetadataBoundary"
+18:I[97367,["$2"],"$17"]
+19:"$Sreact.suspense"
+:HL["/_next/static/chunks/440oe3jv57lf2.css","style"]
+:HL["/_next/static/chunks/3ed-th_7xbkim.css","style"]
+6:X
+9:X
+9:C
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[[["$","script","0",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebPage\",\"name\":\"Customer Lifetime Value (CLV/LTV) Calculator\",\"description\":\"Estimate revenue and gross profit lifetime value, subscription LTV, LTV:CAC ratio and affordable acquisition cost.\",\"url\":\"https://gyaanbucks.com/tools/business/customer-lifetime-value\"}"}}],["$","script","1",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebApplication\",\"name\":\"Customer Lifetime Value (CLV/LTV) Calculator\",\"description\":\"Estimate revenue and gross profit lifetime value, subscription LTV, LTV:CAC ratio and affordable acquisition cost.\",\"url\":\"https://gyaanbucks.com/tools/business/customer-lifetime-value\",\"applicationCategory\":\"FinanceApplication\",\"operatingSystem\":\"Any modern web browser\"}"}}],["$","script","2",{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"What is customer lifetime value?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"It is estimated revenue or gross profit over a customer relationship.\"}},{\"@type\":\"Question\",\"name\":\"What if monthly churn is zero?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"The constant-churn model has no finite lifetime at zero churn.\"}},{\"@type\":\"Question\",\"name\":\"Is a 3:1 LTV:CAC ratio mandatory?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. It is a planning assumption; appropriate targets depend on the business.\"}},{\"@type\":\"Question\",\"name\":\"Does currency selection convert amounts?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. Enter all amounts in the same selected currency.\"}}]}"}}]],["$","$Lf",null,{"kind":"clv"}],["$","nav",null,{"aria-label":"Related preview calculator","children":["$","$L10",null,{"href":"/customer-acquisition-cost","children":"Customer Acquisition Cost Calculator"}]}]],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3ed-th_7xbkim.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/0a90a47j4d9r0.js","async":true}],"$L11","$L12"],"$L13"]}],"p":"$@14","v":null,"s":"$6"}}]]
+7:[["children",{"s":"customer-lifetime-value","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@8","v":"$9","s":"$6"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/440oe3jv57lf2.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3qfy96eoyh-ek.js","async":true}]],["$","html",null,{"lang":"en","children":["$","body",null,{"className":"T19VSG_variable _8Li5zG_variable T19VSG_className","children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Customer Lifetime Value (CLV/LTV) Calculator | GyaanBucks"}],["$","meta","1",{"name":"description","content":"Estimate revenue and gross profit lifetime value, subscription LTV, LTV:CAC ratio and affordable acquisition cost."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"canonical","href":"https://gyaanbucks.com/tools/business/customer-lifetime-value"}],["$","meta","4",{"property":"og:title","content":"Customer Lifetime Value (CLV/LTV) Calculator"}],["$","meta","5",{"property":"og:description","content":"Estimate revenue and gross profit lifetime value, subscription LTV, LTV:CAC ratio and affordable acquisition cost."}],["$","meta","6",{"property":"og:url","content":"https://gyaanbucks.com/tools/business/customer-lifetime-value"}],["$","meta","7",{"property":"og:site_name","content":"GyaanBucks"}],["$","meta","8",{"property":"og:type","content":"website"}],["$","meta","9",{"name":"twitter:card","content":"summary"}],["$","meta","10",{"name":"twitter:title","content":"Customer Lifetime Value (CLV/LTV) Calculator"}],["$","meta","11",{"name":"twitter:description","content":"Estimate revenue and gross profit lifetime value, subscription LTV, LTV:CAC ratio and affordable acquisition cost."}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1a","v":null,"s":"$6"}},"a":"$@1b","u":"$@1c","b":"euRdeMcxTlYdAIPoZ8Vu8"}
+1d:I[97367,["$2"],"OutletBoundary"]
+11:["$","script","script-1",{"src":"/_next/static/chunks/3baek-vtket91.js","async":true}]
+12:["$","script","script-2",{"src":"/_next/static/chunks/3bdvnxth4gy74.js","async":true}]
+13:["$","$L1d",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@1e"}]}]
+6:300
+1e:null
+1c:true
+6:C
+1b:0
+8:"$undefined"
+5:"$undefined"
+1a:"$undefined"
+14:"$undefined"

@@ -1,0 +1,22 @@
+// No network or database writes. Validates real source contracts and recorded evidence.
+import { businessReleasePreviewCalculators } from '../src/data/businessReleasePreview.ts';
+import { businessLaunchEvidence, isValidLaunchEvidence, hasCompleteLaunchEvidence } from '../src/config/businessLaunchEvidence.ts';
+import { validatePublicationCandidate } from '../src/lib/calculatorPublishing/validation.ts';
+import { validateMetadataCollection } from '../src/lib/calculatorPublishing/metadata.ts';
+import { stripeFeePublicationCandidate } from '../src/features/stripeFeeCalculator/publication.ts';
+import { paypalFeePublicationCandidate } from '../src/features/paypalFeeCalculator/publication.ts';
+import { ebayPublicationCandidate } from '../src/features/ebayFeeCalculator/publication.ts';
+import { etsyPublicationCandidate } from '../src/features/etsyFeeCalculator/publication.ts';
+import { shopifyPublicationCandidate } from '../src/features/shopifyProfitCalculator/publication.ts';
+import { depopPublicationCandidate } from '../src/features/depopFeeCalculator/publication.ts';
+import { amazonPublicationCandidate } from '../src/features/amazonFbaCalculator/publication.ts';
+import { youtubePublicationCandidate } from '../src/features/youtubeEarningsCalculator/publication.ts';
+import { tiktokPublicationCandidate } from '../src/features/tiktokMoneyCalculator/publication.ts';
+import { instagramPublicationCandidate } from '../src/features/instagramEngagementCalculator/publication.ts';
+import { universalPublicationCandidate } from '../src/features/universalEngagementCalculator/publication.ts';
+import { tiktokEngagementPublicationCandidate } from '../src/features/tiktokEngagementCalculator/publication.ts';
+import { instagramMoneyPublicationCandidate } from '../src/features/instagramMoneyCalculator/publication.ts';
+import { pricingPublication } from '../src/features/profitPricingCalculator/publication.ts';
+import { returnPublication } from '../src/features/returnCalculator/publication.ts';
+import { economicsPublication } from '../src/features/customerEconomics/publication.ts';
+export const candidates = [stripeFeePublicationCandidate,paypalFeePublicationCandidate,ebayPublicationCandidate,etsyPublicationCandidate,shopifyPublicationCandidate,depopPublicationCandidate,amazonPublicationCandidate,youtubePublicationCandidate,tiktokPublicationCandidate,instagramPublicationCandidate,universalPublicationCandidate,tiktokEngagementPublicationCandidate,instagramMoneyPublicationCandidate,pricingPublication('margin').candidate,pricingPublication('markup').candidate,returnPublication('roi').candidate,returnPublication('roas').candidate,economicsPublication('clv').candidate,economicsPublication('cac').candidate];

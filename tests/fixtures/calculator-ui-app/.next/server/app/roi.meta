@@ -1,0 +1,34 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/roi/layout,_N_T_/roi/page,_N_T_/roi"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/roi/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/6a736a995dc4ea8b5e016626578277b7d869c7f70c1dc66da1f01f498c67c206/$/roi",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/roi/page"
+    },
+    "isFallback": false
+  }
+}

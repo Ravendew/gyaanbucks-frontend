@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import ToolPageLayout from '@/components/ToolPageLayout/ToolPageLayout';
 import LoveCalculatorClient from './LoveCalculatorClient';
 import styles from './page.module.css';
@@ -122,14 +121,14 @@ export default function LoveCalculatorPage() {
   );
 
   return (
-    <ToolPageLayout hero={hero}>
-      <Script
+    <ToolPageLayout hero={hero} calculatorId="love-calculator">
+      <script
         id="love-calculator-webapplication-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }}
       />
 
-      <Script
+      <script
         id="love-calculator-faq-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -157,8 +156,8 @@ export default function LoveCalculatorPage() {
         </p>
 
         <p>
-          Want to improve your knowledge daily? Explore our{' '}
-          <Link href="/quizzes">Quizzes section</Link>.
+          Browse more working calculators on the{' '}
+          <Link href="/tools">GyaanBucks tools page</Link>.
         </p>
       </div>
 
@@ -248,28 +247,14 @@ export default function LoveCalculatorPage() {
           relationship decisions.
         </p>
 
-        <h2>Upcoming Love Calculator Tools</h2>
+        <h2>Related Calculators</h2>
         <p>
-          This is the main Love Calculator page in the GyaanBucks love tools
-          cluster. Next, we can add focused tools like{' '}
-          <Link href="/tools/love-calculator/true-love-calculator">
-            True Love Calculator
-          </Link>
-          ,{' '}
-          <Link href="/tools/love-calculator/love-calculator-by-date-of-birth">
-            Love Calculator by Date of Birth
-          </Link>
-          , <Link href="/tools/love-calculator/love-meter">Love Meter</Link> and{' '}
-          <Link href="/tools/love-calculator/zodiac-compatibility-calculator">
-            Zodiac Compatibility Calculator
-          </Link>
-          . Each page should have different logic and a different user intent.
-        </p>
-
-        <p>
-          You can also explore other useful learning tools from the{' '}
-          <Link href="/tools">GyaanBucks tools page</Link> or practice general
-          knowledge from the <Link href="/quizzes">quizzes section</Link>.
+          You can calculate the time until a special date with the{' '}
+          <Link href="/tools/age-calculator/days-until-calculator">
+            Days Until Calculator
+          </Link>{' '}
+          or browse all active tools on the{' '}
+          <Link href="/tools">GyaanBucks tools page</Link>.
         </p>
 
         <h2>Important Disclaimer</h2>

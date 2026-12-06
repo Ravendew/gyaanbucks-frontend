@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { calendarDifference, parseIsoDate } from '@/lib/dateCalculations';
 import styles from './page.module.css';
 
 type ClassOption = 'nursery' | 'lkg' | 'ukg' | 'class1';
@@ -44,29 +45,11 @@ const classRules: Record<
 };
 
 function calculateExactAge(dob: string, admissionDate: string) {
-  const birthDate = new Date(dob);
-  const targetDate = new Date(admissionDate);
+  const birthDate = parseIsoDate(dob);
+  const targetDate = parseIsoDate(admissionDate);
+  if (!birthDate || !targetDate) return null;
 
-  let years = targetDate.getFullYear() - birthDate.getFullYear();
-  let months = targetDate.getMonth() - birthDate.getMonth();
-  let days = targetDate.getDate() - birthDate.getDate();
-
-  if (days < 0) {
-    months -= 1;
-    const previousMonth = new Date(
-      targetDate.getFullYear(),
-      targetDate.getMonth(),
-      0,
-    );
-    days += previousMonth.getDate();
-  }
-
-  if (months < 0) {
-    years -= 1;
-    months += 12;
-  }
-
-  return { years, months, days };
+  return calendarDifference(birthDate, targetDate);
 }
 
 export default function SchoolAdmissionAgeClient() {
@@ -85,15 +68,12 @@ export default function SchoolAdmissionAgeClient() {
       return;
     }
 
-    const birthDate = new Date(dob);
-    const targetDate = new Date(admissionDate);
+    const age = calculateExactAge(dob, admissionDate);
 
-    if (birthDate > targetDate) {
+    if (!age) {
       setError('Date of birth cannot be after the admission date.');
       return;
     }
-
-    const age = calculateExactAge(dob, admissionDate);
     const rule = classRules[selectedClass];
 
     let status = '';

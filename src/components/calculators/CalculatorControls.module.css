@@ -1,0 +1,111 @@
+.mode {
+  min-width: 0;
+  border: 0;
+}
+
+.mode legend {
+  margin-bottom: var(--space-2);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.modeOptions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--space-2);
+}
+
+.modeOption {
+  position: relative;
+  display: flex;
+  min-height: var(--touch-target-min);
+  align-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.modeOption input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.modeOption > span {
+  display: grid;
+  width: 100%;
+  gap: var(--space-1);
+  border-radius: inherit;
+  padding: var(--space-2) var(--space-3);
+}
+
+.modeOption input:checked + span {
+  border-color: var(--color-deep-green);
+  background: var(--color-background-soft);
+  color: var(--color-deep-green);
+  box-shadow: inset 0 0 0 1px var(--color-deep-green);
+}
+
+.modeOption input:focus-visible + span {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  box-shadow: var(--focus-ring);
+}
+
+.modeOption small {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-heading);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.primary,
+.secondary {
+  min-height: var(--touch-target-min);
+  border: 1px solid transparent;
+  border-radius: var(--radius-button);
+  padding-inline: var(--space-5);
+  font-weight: var(--font-weight-semibold);
+}
+
+.primary {
+  background: var(--color-deep-green);
+  color: var(--color-text-on-primary);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--color-primary-active);
+}
+
+.secondary {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-deep-green);
+}
+
+.secondary:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  background: var(--color-background-soft);
+}
+
+.primary:disabled,
+.secondary:disabled {
+  border-color: var(--color-disabled-border);
+  background: var(--color-disabled-background);
+  color: var(--color-disabled-text);
+}
+
+@media (max-width: 40rem) {
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}

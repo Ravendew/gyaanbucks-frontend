@@ -1,0 +1,144 @@
+.search {
+  width: 100%;
+  max-width: 47.5rem;
+  margin: 0 auto var(--space-8);
+}
+
+.compact {
+  max-width: 42rem;
+  margin-bottom: 0;
+}
+
+.search label {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.inputRow {
+  position: relative;
+}
+
+.search input {
+  width: 100%;
+  min-height: var(--control-height);
+  padding: 0 calc(var(--space-12) + var(--space-2)) 0 var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.search input:hover {
+  border-color: var(--color-border-strong);
+}
+
+.search input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.clearButton {
+  position: absolute;
+  top: 50%;
+  right: 1px;
+  width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 1.25rem;
+}
+
+.clearButton:hover {
+  background: var(--color-background-soft);
+  color: var(--color-deep-green);
+}
+
+.results {
+  display: grid;
+  gap: var(--space-1);
+  max-height: min(24rem, 55vh);
+  margin-top: var(--space-2);
+  padding: var(--space-2);
+  overflow-y: auto;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.results a {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: var(--space-3);
+  min-height: var(--touch-target-min);
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-button);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.results a:hover,
+.results a[aria-selected='true'] {
+  background: var(--color-background-soft);
+}
+
+.resultText mark {
+  background: #fef3c7;
+  color: inherit;
+}
+
+.resultIcon {
+  display: grid;
+  place-items: center;
+  font-size: 1.125rem;
+}
+
+.resultText {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.resultText strong {
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-heading);
+}
+
+.resultText span,
+.resultText small,
+.results p {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
+}
+
+.resultText small {
+  font-size: var(--font-size-xs);
+}
+
+.results p {
+  margin: 0;
+  padding: var(--space-3);
+}
+
+@media (max-width: 40rem) {
+  .search input {
+    min-height: var(--touch-target-min);
+  }
+
+  .results {
+    max-height: 50vh;
+  }
+}

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { calendarDifference, parseIsoDate } from '@/lib/dateCalculations';
 import styles from './page.module.css';
 
 type Result = {
@@ -10,33 +11,11 @@ type Result = {
 };
 
 function calculateAge(dob: string, asOn: string): Result | null {
-  if (!dob || !asOn) return null;
+  const birthDate = parseIsoDate(dob);
+  const targetDate = parseIsoDate(asOn);
+  if (!birthDate || !targetDate) return null;
 
-  const birthDate = new Date(dob);
-  const targetDate = new Date(asOn);
-
-  if (birthDate > targetDate) return null;
-
-  let years = targetDate.getFullYear() - birthDate.getFullYear();
-  let months = targetDate.getMonth() - birthDate.getMonth();
-  let days = targetDate.getDate() - birthDate.getDate();
-
-  if (days < 0) {
-    months -= 1;
-    const prevMonth = new Date(
-      targetDate.getFullYear(),
-      targetDate.getMonth(),
-      0,
-    );
-    days += prevMonth.getDate();
-  }
-
-  if (months < 0) {
-    years -= 1;
-    months += 12;
-  }
-
-  return { years, months, days };
+  return calendarDifference(birthDate, targetDate);
 }
 
 export default function AgeByDobClient() {
@@ -65,8 +44,8 @@ export default function AgeByDobClient() {
 
       <div className={styles.inputCard}>
         <div className={styles.inputGroup}>
-          <label>Date of Birth</label>
-          <input
+          <label htmlFor="age-by-dob-1">Date of Birth</label>
+          <input id="age-by-dob-1"
             type="date"
             value={dob}
             onChange={(e) => setDob(e.target.value)}
@@ -74,8 +53,8 @@ export default function AgeByDobClient() {
         </div>
 
         <div className={styles.inputGroup}>
-          <label>Calculate Age As On</label>
-          <input
+          <label htmlFor="age-by-dob-2">Calculate Age As On</label>
+          <input id="age-by-dob-2"
             type="date"
             value={asOn}
             onChange={(e) => setAsOn(e.target.value)}

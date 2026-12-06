@@ -1,133 +1,43 @@
-import Header from '@/components/Header/Header';
-import Footer from '@/components/Footer/Footer';
-import styles from './page.module.css';
+import type { Metadata } from 'next';
+import InfoPage from '@/components/InfoPage/InfoPage';
 
-const contactCards = [
-  {
-    icon: '📧',
-    title: 'Email Support',
-    text: 'For support, redeem queries, account issues, and general help.',
-    value: 'support@gyaanbucks.com',
-  },
-  {
-    icon: '⏱️',
-    title: 'Response Time',
-    text: 'We usually respond to important support requests as soon as possible.',
-    value: '24 - 48 Hours',
-  },
-  {
-    icon: '🎁',
-    title: 'Redeem Help',
-    text: 'Facing issue with redeem request or approval status?',
-    value: 'Contact Support',
-  },
-];
+export const metadata: Metadata = {
+  title: 'Contact GyaanBucks',
+  description: 'Contact GyaanBucks about calculator errors, outdated information, accessibility or general feedback.',
+  alternates: { canonical: 'https://gyaanbucks.com/contact' },
+};
+
+const contactHref = 'mailto:support@gyaanbucks.com?subject=GyaanBucks%20website%20feedback&body=Page%20URL%3A%20%0A%0AIssue%20or%20question%3A%20%0A%0AExpected%20result%20(if%20applicable)%3A%20%0A%0AActual%20result%20(if%20applicable)%3A%20';
 
 export default function ContactPage() {
   return (
-    <>
-      <Header />
-
-      <main className={styles.page}>
-        <section className={styles.hero}>
-          <div className="container">
-            <div className={styles.heroGrid}>
-              <div className={styles.heroContent}>
-                <span className={styles.badge}>Contact GyaanBucks</span>
-
-                <h1 className={styles.title}>
-                  Need help? We are here to support you.
-                </h1>
-
-                <p className={styles.description}>
-                  Contact us for quiz issues, wallet points, redeem requests,
-                  account support, or general questions about GyaanBucks.
-                </p>
-              </div>
-
-              <div className={styles.heroCard}>
-                <div className={styles.cardIcon}>💬</div>
-                <h2>Support Center</h2>
-                <p>
-                  Share your issue clearly with your registered mobile number or
-                  email so our team can check faster.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className={styles.contactSection}>
-          <div className="container">
-            <div className={styles.contactGrid}>
-              {contactCards.map((item) => (
-                <div className={styles.contactCard} key={item.title}>
-                  <div className={styles.iconBox}>{item.icon}</div>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                  <strong>{item.value}</strong>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className={styles.formSection}>
-          <div className="container">
-            <div className={styles.formCard}>
-              <div className={styles.formContent}>
-                <span className={styles.badge}>Send Message</span>
-                <h2>Tell us how we can help</h2>
-                <p>
-                  Fill the form below with your issue details. This is a static
-                  contact form UI now. Later we can connect it to backend email
-                  or admin support tickets.
-                </p>
-              </div>
-
-              <form className={styles.form}>
-                <div className={styles.inputGroup}>
-                  <label htmlFor="name">Full Name</label>
-                  <input id="name" type="text" placeholder="Enter your name" />
-                </div>
-
-                <div className={styles.inputGroup}>
-                  <label htmlFor="email">Email Address</label>
-                  <input
-                    id="email"
-                    type="email"
-                    placeholder="Enter your email"
-                  />
-                </div>
-
-                <div className={styles.inputGroup}>
-                  <label htmlFor="subject">Subject</label>
-                  <input
-                    id="subject"
-                    type="text"
-                    placeholder="Example: Redeem request issue"
-                  />
-                </div>
-
-                <div className={styles.inputGroup}>
-                  <label htmlFor="message">Message</label>
-                  <textarea
-                    id="message"
-                    rows={5}
-                    placeholder="Write your message"
-                  />
-                </div>
-
-                <button type="button" className={styles.submitButton}>
-                  Submit Message
-                </button>
-              </form>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <Footer />
-    </>
+    <InfoPage
+      eyebrow="Contact"
+      title="Report an issue or send feedback"
+      description="Use our support email for calculator corrections, outdated information, accessibility issues, business enquiries or general feedback."
+      path="/contact"
+      lastUpdated="6 December 2026"
+    >
+      <section id="email">
+        <h2>Email GyaanBucks</h2>
+        <p><a href={contactHref}>Email support@gyaanbucks.com</a></p>
+        <p>The link opens your email application with a suggested subject and message. You can also copy the address into your preferred email service. Please include enough detail for us to understand your question; response times may vary.</p>
+      </section>
+      <section id="topics">
+        <h2>What you can report</h2>
+        <ul>
+          <li>Incorrect calculator results or formulas.</li>
+          <li>Outdated platform fees, official rules or supporting information.</li>
+          <li>Broken links or unclear explanations.</li>
+          <li>Keyboard, screen-reader, mobile or other accessibility issues.</li>
+          <li>Business enquiries and general website feedback.</li>
+        </ul>
+      </section>
+      <section id="helpful-details">
+        <h2>Helpful details to include</h2>
+        <p>Include the calculator name, page URL, non-sensitive example inputs, expected result, actual result and an official reference when one is available.</p>
+        <blockquote><p>Do not send passwords, account credentials, payment details, government identifiers or sensitive personal financial information.</p></blockquote>
+      <p>For a display problem, tell us your browser, device and the action that caused it. For a calculation question, use a fictional example with the same mathematical properties rather than sending private records. A screenshot with personal details removed can also help.</p></section>
+    </InfoPage>
   );
 }

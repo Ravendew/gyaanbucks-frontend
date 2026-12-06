@@ -1,0 +1,34 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/customer-acquisition-cost/layout,_N_T_/customer-acquisition-cost/page,_N_T_/customer-acquisition-cost"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/customer-acquisition-cost/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/4cde330c5e2feb7c5336a6a16ae6a61598c4c6ea49b970caa1ea449e97cfed36/$/customer-acquisition-cost",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/customer-acquisition-cost/page"
+    },
+    "isFallback": false
+  }
+}

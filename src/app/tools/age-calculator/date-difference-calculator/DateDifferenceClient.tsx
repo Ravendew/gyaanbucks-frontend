@@ -1,6 +1,11 @@
 'use client';
 
 import { useState } from 'react';
+import {
+  absoluteCalendarDifference,
+  comparePlainDates,
+  parseIsoDate,
+} from '@/lib/dateCalculations';
 import styles from './page.module.css';
 
 type Result = {
@@ -13,42 +18,19 @@ type Result = {
 };
 
 function calculateDateDifference(start: string, end: string): Result | null {
-  if (!start || !end) return null;
+  const startDate = parseIsoDate(start);
+  const endDate = parseIsoDate(end);
+  if (!startDate || !endDate) return null;
 
-  let startDate = new Date(start);
-  let endDate = new Date(end);
-  let direction = 'Start date to end date';
-
-  if (startDate > endDate) {
-    [startDate, endDate] = [endDate, startDate];
-    direction = 'Dates were reversed for calculation';
-  }
-
-  let years = endDate.getFullYear() - startDate.getFullYear();
-  let months = endDate.getMonth() - startDate.getMonth();
-  let days = endDate.getDate() - startDate.getDate();
-
-  if (days < 0) {
-    months -= 1;
-    days += new Date(endDate.getFullYear(), endDate.getMonth(), 0).getDate();
-  }
-
-  if (months < 0) {
-    years -= 1;
-    months += 12;
-  }
-
-  const totalDays = Math.floor(
-    (endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24),
-  );
-
-  const totalWeeks = Math.floor(totalDays / 7);
+  const difference = absoluteCalendarDifference(startDate, endDate);
+  const direction =
+    comparePlainDates(startDate, endDate) <= 0
+      ? 'Start date to end date'
+      : 'Dates were reversed for calculation';
+  const totalWeeks = Math.floor(difference.totalDays / 7);
 
   return {
-    years,
-    months,
-    days,
-    totalDays,
+    ...difference,
     totalWeeks,
     direction,
   };
@@ -81,8 +63,8 @@ export default function DateDifferenceClient() {
       <div className={styles.dateInputPanel}>
         <div className={styles.inputGrid}>
           <div className={styles.inputGroup}>
-            <label>Start Date</label>
-            <input
+            <label htmlFor="date-difference-calculator-1">Start Date</label>
+            <input id="date-difference-calculator-1"
               type="date"
               value={startDate}
               onChange={(event) => setStartDate(event.target.value)}
@@ -90,8 +72,8 @@ export default function DateDifferenceClient() {
           </div>
 
           <div className={styles.inputGroup}>
-            <label>End Date</label>
-            <input
+            <label htmlFor="date-difference-calculator-2">End Date</label>
+            <input id="date-difference-calculator-2"
               type="date"
               value={endDate}
               onChange={(event) => setEndDate(event.target.value)}

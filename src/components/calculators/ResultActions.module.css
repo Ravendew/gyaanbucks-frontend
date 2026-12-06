@@ -1,0 +1,43 @@
+.wrapper {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.actions button {
+  min-height: var(--touch-target-min);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  padding-inline: var(--space-4);
+  color: var(--color-deep-green);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.actions button:hover {
+  border-color: var(--color-primary);
+  background: var(--color-background-soft);
+}
+
+.feedback {
+  min-height: 1.4em;
+  color: var(--color-success);
+  font-size: var(--font-size-xs);
+}
+
+.feedback[data-tone='error'] {
+  color: var(--color-error);
+}
+
+@media (max-width: 30rem) {
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}

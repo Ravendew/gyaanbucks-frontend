@@ -1,0 +1,2 @@
+import {NextResponse} from 'next/server';import {searchPublishedPosts} from '@/lib/cms/queries';
+export async function GET(request:Request){const query=new URL(request.url).searchParams.get('q')??'';if(query.trim().length<2)return NextResponse.json({results:[]},{headers:{'Cache-Control':'private, max-age=0'}});const posts=await searchPublishedPosts(query);return NextResponse.json({results:posts.map(post=>({id:post.id,title:post.title,excerpt:post.excerpt,route:`/blog/${post.slug}`}))},{headers:{'Cache-Control':'public, s-maxage=60, stale-while-revalidate=300'}})}

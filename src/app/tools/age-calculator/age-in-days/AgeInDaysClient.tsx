@@ -1,6 +1,11 @@
 'use client';
 
 import { useState } from 'react';
+import {
+  calendarDifference,
+  parseIsoDate,
+  todayAsPlainDate,
+} from '@/lib/dateCalculations';
 import styles from './page.module.css';
 
 type Result = {
@@ -15,33 +20,17 @@ type Result = {
 };
 
 function calculateAgeInDays(dob: string): Result | null {
-  if (!dob) return null;
+  const birthDate = parseIsoDate(dob);
+  const today = todayAsPlainDate();
+  if (!birthDate) return null;
 
-  const birthDate = new Date(dob);
-  const today = new Date();
+  const difference = calendarDifference(birthDate, today);
+  if (!difference) return null;
 
-  if (birthDate > today) return null;
-
-  const diffMs = today.getTime() - birthDate.getTime();
-  const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+  const { years, months, days, totalDays } = difference;
   const totalWeeks = Math.floor(totalDays / 7);
   const totalMonthsApprox = Math.floor(totalDays / 30.4375);
-
-  let years = today.getFullYear() - birthDate.getFullYear();
-  let months = today.getMonth() - birthDate.getMonth();
-  let days = today.getDate() - birthDate.getDate();
-
-  if (days < 0) {
-    months -= 1;
-    days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
-  }
-
-  if (months < 0) {
-    years -= 1;
-    months += 12;
-  }
-
-  const nextMilestone = Math.ceil(totalDays / 5000) * 5000;
+  const nextMilestone = Math.max(5_000, Math.ceil(totalDays / 5_000) * 5_000);
   const daysToMilestone = nextMilestone - totalDays;
 
   return {

@@ -324,3 +324,5 @@
     width: 100%;
   }
 }
+
+.emptyState span { color: #374151; }

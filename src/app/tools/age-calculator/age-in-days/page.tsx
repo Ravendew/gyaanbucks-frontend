@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import ToolPageLayout from '@/components/ToolPageLayout/ToolPageLayout';
 import AgeInDaysClient from './AgeInDaysClient';
 import styles from './page.module.css';
@@ -112,8 +111,8 @@ export default function AgeInDaysPage() {
   );
 
   return (
-    <ToolPageLayout hero={hero}>
-      <Script
+    <ToolPageLayout hero={hero} calculatorId="age-in-days">
+      <script
         id="age-in-days-webapplication-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -121,7 +120,7 @@ export default function AgeInDaysPage() {
         }}
       />
 
-      <Script
+      <script
         id="age-in-days-faq-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -246,9 +245,8 @@ export default function AgeInDaysPage() {
             Age by DOB Calculator
           </Link>
           . If you want to explore all educational utilities, visit the{' '}
-          <Link href="/tools">free learning tools page</Link>. GyaanBucks tools
-          are designed to support quizzes, knowledge improvement and practical
-          learning.
+          <Link href="/tools">calculator tools page</Link>. GyaanBucks tools
+          are designed for practical calculations with clear explanations.
         </p>
 
         <h2>Important Note About Approximate Weeks and Months</h2>

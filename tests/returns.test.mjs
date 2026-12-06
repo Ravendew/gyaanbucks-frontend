@@ -1,0 +1,18 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {calculateReturn,defaults} from '../src/features/returnCalculator/returns.ts';
+import {returnPublication} from '../src/features/returnCalculator/publication.ts';
+import {validatePublicationCandidate,validateEducationalContent} from '../src/lib/calculatorPublishing/validation.ts';
+import {publishedCalculators} from '../src/data/calculatorRegistry.ts';
+const calc=(k,o={})=>calculateReturn(k,{...defaults(k),...o});const ok=r=>{assert.equal(r.kind,'success');return r.value;};
+test('ROI gain and annualization',()=>{const v=ok(calc('roi'));assert.equal(v.profit.minorUnits,40000n);assert.equal(v.roi,'36.36');assert.equal(v.annualized,'16.77');assert.equal(v.requiredRevenue.minorUnits,130000n);});
+test('ROI negative and total loss',()=>{assert.equal(ok(calc('roi',{revenue:'0'})).annualized,'-100.00');assert.equal(ok(calc('roi',{revenue:'550'})).roi,'-50.00');});
+test('ROI zero denominator',()=>{const v=ok(calc('roi',{cost:'0',extra:'0'}));assert.equal(v.roi,null);assert.equal(v.annualized,null);});
+test('ROI fractional duration',()=>assert.equal(ok(calc('roi',{cost:'100',extra:'0',revenue:'110',years:'0.5'})).annualized,'21.00'));
+test('ROAS and contribution profit reconcile',()=>{const v=ok(calc('roas'));assert.equal(v.roas,'4.00');assert.equal(v.roasPercent,'400.00');assert.equal(v.profit.minorUnits,20000n);assert.equal(v.breakEvenRevenue.minorUnits,150000n);assert.equal(v.breakEvenRoas,'3.00');assert.equal(v.marginOnlyRoas,'2.50');assert.equal(v.requiredRevenue.minorUnits,200000n);assert.equal(v.maxSpend.minorUnits,50000n);});
+test('ROAS conservative target minimality',()=>{const v=ok(calc('roas',{cost:'0.01',extra:'0',target:'0',margin:'30'}));const p=v.requiredRevenue.minorUnits;assert.equal(p,4n);assert(p*30n>=100n);assert((p-1n)*30n<100n);});
+test('ROAS zero margin',()=>{const v=ok(calc('roas',{margin:'0'}));assert.equal(v.breakEvenRevenue,null);assert.equal(v.maxSpend,null);assert.equal(v.profit.minorUnits,-60000n);});
+test('ROAS zero spend',()=>{const v=ok(calc('roas',{cost:'0'}));assert.equal(v.roas,null);assert.equal(v.breakEvenRoas,null);});
+test('ROAS spend rounded down',()=>assert.equal(ok(calc('roas',{revenue:'0.05',margin:'50',extra:'0',target:'0'})).maxSpend.minorUnits,2n));
+test('invalid inputs rejected',()=>{for(const [k,o] of [['roi',{years:'0'}],['roi',{years:'101'}],['roi',{cost:'1.001'}],['roas',{margin:'101'}],['roas',{target:'-1'}],['roas',{currency:'JPY'}]])assert.equal(calc(k,o).kind,'invalid-input');});
+test('six currencies',()=>{for(const currency of ['USD','GBP','EUR','CAD','AUD','INR'])assert.equal(ok(calc('roi',{currency})).profit.currency,currency);});
+for(const k of ['roi','roas'])test(`${k} publication remains protected`,()=>{const p=returnPublication(k);assert.deepEqual(validateEducationalContent(p.content),[]);assert.equal(p.candidate.calculator.implementationStatus,'implemented');assert.equal(p.seo.robots.index,false);assert.equal(validatePublicationCandidate(p.candidate,publishedCalculators).eligible,false);});

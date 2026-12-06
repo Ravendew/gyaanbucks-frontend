@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import ToolPageLayout from '@/components/ToolPageLayout/ToolPageLayout';
 import AgeByDobClient from './AgeByDobClient';
 import styles from './page.module.css';
@@ -112,8 +111,8 @@ export default function AgeByDobPage() {
   );
 
   return (
-    <ToolPageLayout hero={hero}>
-      <Script
+    <ToolPageLayout hero={hero} calculatorId="age-by-dob">
+      <script
         id="age-by-dob-webapplication-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -121,7 +120,7 @@ export default function AgeByDobPage() {
         }}
       />
 
-      <Script
+      <script
         id="age-by-dob-faq-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
